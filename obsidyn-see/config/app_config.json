@@ -1,0 +1,17 @@
+{
+  "privacy_mode": true,
+  "store_full_paths": false,
+  "log_level": "ERROR",
+  "auto_lock_minutes": 10,
+  "default_security_profile": "PERSONAL",
+  "visual_recovery_enabled": true,
+  "login_binary_enabled": true,
+  "reduced_motion": false,
+  "decoy_email_enabled": false,
+  "decoy_email_recipient": "himeshsainichd@gmail.com",
+  "decoy_email_sender": "himeshsainichd@gmail.com",
+  "decoy_email_app_password": "okfe bnni vldo cwcm",
+  "decoy_email_smtp_host": "smtp.gmail.com",
+  "decoy_email_smtp_port": 587,
+  "decoy_email_use_tls": true
+}

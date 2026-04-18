@@ -1,0 +1,183 @@
+{
+  "vaults": [],
+  "events": [
+    {
+      "kind": "DECOY_CREATED",
+      "message": "Decoy vault seeded at Ops_Archive_C3F065F531",
+      "timestamp": "2026-04-17T16:50:01.640"
+    },
+    {
+      "kind": "FILE_TOUCHED",
+      "message": "Honeyfile access timestamp advanced",
+      "vault": "Ops_Archive_C3F065F531",
+      "file": "Field_Study_Index.csv",
+      "timestamp": "2026-04-17T16:50:01.644"
+    },
+    {
+      "kind": "FILE_TOUCHED",
+      "message": "Honeyfile access timestamp advanced",
+      "vault": "Ops_Archive_C3F065F531",
+      "file": "Acquisition_Notes.md",
+      "timestamp": "2026-04-17T16:50:01.644"
+    },
+    {
+      "kind": "FILE_TOUCHED",
+      "message": "Honeyfile access timestamp advanced",
+      "vault": "Ops_Archive_C3F065F531",
+      "file": "Prototype_Transfer_Log.txt",
+      "timestamp": "2026-04-17T16:50:01.644"
+    },
+    {
+      "kind": "FILE_TOUCHED",
+      "message": "Honeyfile access timestamp advanced",
+      "vault": "Ops_Archive_C3F065F531",
+      "file": "Field_Study_Index.csv",
+      "timestamp": "2026-04-17T16:50:05.986"
+    },
+    {
+      "kind": "FILE_TOUCHED",
+      "message": "Honeyfile access timestamp advanced",
+      "vault": "Ops_Archive_C3F065F531",
+      "file": "Acquisition_Notes.md",
+      "timestamp": "2026-04-17T16:50:05.987"
+    },
+    {
+      "kind": "FILE_TOUCHED",
+      "message": "Honeyfile access timestamp advanced",
+      "vault": "Ops_Archive_C3F065F531",
+      "file": "Prototype_Transfer_Log.txt",
+      "timestamp": "2026-04-17T16:50:05.988"
+    },
+    {
+      "kind": "FILE_TOUCHED",
+      "message": "Honeyfile access timestamp advanced",
+      "vault": "Ops_Archive_C3F065F531",
+      "file": "Field_Study_Index.csv",
+      "timestamp": "2026-04-17T16:50:10.977"
+    },
+    {
+      "kind": "FILE_TOUCHED",
+      "message": "Honeyfile access timestamp advanced",
+      "vault": "Ops_Archive_C3F065F531",
+      "file": "Acquisition_Notes.md",
+      "timestamp": "2026-04-17T16:50:10.978"
+    },
+    {
+      "kind": "FILE_TOUCHED",
+      "message": "Honeyfile access timestamp advanced",
+      "vault": "Ops_Archive_C3F065F531",
+      "file": "Prototype_Transfer_Log.txt",
+      "timestamp": "2026-04-17T16:50:10.978"
+    },
+    {
+      "kind": "FILE_TOUCHED",
+      "message": "Honeyfile access timestamp advanced",
+      "vault": "Ops_Archive_C3F065F531",
+      "file": "Field_Study_Index.csv",
+      "timestamp": "2026-04-17T16:50:15.975"
+    },
+    {
+      "kind": "FILE_TOUCHED",
+      "message": "Honeyfile access timestamp advanced",
+      "vault": "Ops_Archive_C3F065F531",
+      "file": "Acquisition_Notes.md",
+      "timestamp": "2026-04-17T16:50:15.975"
+    },
+    {
+      "kind": "FILE_TOUCHED",
+      "message": "Honeyfile access timestamp advanced",
+      "vault": "Ops_Archive_C3F065F531",
+      "file": "Prototype_Transfer_Log.txt",
+      "timestamp": "2026-04-17T16:50:15.975"
+    },
+    {
+      "kind": "FILE_TOUCHED",
+      "message": "Honeyfile access timestamp advanced",
+      "vault": "Ops_Archive_C3F065F531",
+      "file": "Field_Study_Index.csv",
+      "timestamp": "2026-04-17T16:50:20.980"
+    },
+    {
+      "kind": "FILE_TOUCHED",
+      "message": "Honeyfile access timestamp advanced",
+      "vault": "Ops_Archive_C3F065F531",
+      "file": "Acquisition_Notes.md",
+      "timestamp": "2026-04-17T16:50:20.980"
+    },
+    {
+      "kind": "FILE_TOUCHED",
+      "message": "Honeyfile access timestamp advanced",
+      "vault": "Ops_Archive_C3F065F531",
+      "file": "Prototype_Transfer_Log.txt",
+      "timestamp": "2026-04-17T16:50:20.981"
+    },
+    {
+      "kind": "FILE_TOUCHED",
+      "message": "Honeyfile access timestamp advanced",
+      "vault": "Ops_Archive_C3F065F531",
+      "file": "Field_Study_Index.csv",
+      "timestamp": "2026-04-17T16:50:25.979"
+    },
+    {
+      "kind": "FILE_TOUCHED",
+      "message": "Honeyfile access timestamp advanced",
+      "vault": "Ops_Archive_C3F065F531",
+      "file": "Acquisition_Notes.md",
+      "timestamp": "2026-04-17T16:50:25.979"
+    },
+    {
+      "kind": "FILE_TOUCHED",
+      "message": "Honeyfile access timestamp advanced",
+      "vault": "Ops_Archive_C3F065F531",
+      "file": "Prototype_Transfer_Log.txt",
+      "timestamp": "2026-04-17T16:50:25.981"
+    },
+    {
+      "kind": "FILE_TOUCHED",
+      "message": "Honeyfile access timestamp advanced",
+      "vault": "Ops_Archive_C3F065F531",
+      "file": "Field_Study_Index.csv",
+      "timestamp": "2026-04-17T16:50:30.986"
+    },
+    {
+      "kind": "FILE_TOUCHED",
+      "message": "Honeyfile access timestamp advanced",
+      "vault": "Ops_Archive_C3F065F531",
+      "file": "Acquisition_Notes.md",
+      "timestamp": "2026-04-17T16:50:30.986"
+    },
+    {
+      "kind": "FILE_TOUCHED",
+      "message": "Honeyfile access timestamp advanced",
+      "vault": "Ops_Archive_C3F065F531",
+      "file": "Prototype_Transfer_Log.txt",
+      "timestamp": "2026-04-17T16:50:30.986"
+    },
+    {
+      "kind": "FILE_TOUCHED",
+      "message": "Honeyfile access timestamp advanced",
+      "vault": "Ops_Archive_C3F065F531",
+      "file": "Field_Study_Index.csv",
+      "timestamp": "2026-04-17T16:50:35.979"
+    },
+    {
+      "kind": "FILE_TOUCHED",
+      "message": "Honeyfile access timestamp advanced",
+      "vault": "Ops_Archive_C3F065F531",
+      "file": "Acquisition_Notes.md",
+      "timestamp": "2026-04-17T16:50:35.979"
+    },
+    {
+      "kind": "FILE_TOUCHED",
+      "message": "Honeyfile access timestamp advanced",
+      "vault": "Ops_Archive_C3F065F531",
+      "file": "Prototype_Transfer_Log.txt",
+      "timestamp": "2026-04-17T16:50:35.979"
+    },
+    {
+      "kind": "DECOY_RESET",
+      "message": "1 decoy vault(s) removed",
+      "timestamp": "2026-04-17T16:50:41.540"
+    }
+  ]
+}

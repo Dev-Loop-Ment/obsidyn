@@ -1,0 +1,95 @@
+{
+  "master_hash": "54ccbe699705e161b80c5d13f7337724c07d29ae945b16b3cce45e5b9d0f1a68",
+  "created_at": "2026-04-17T10:40:10",
+  "updated_at": "2026-04-17T11:19:00",
+  "lock_name": "Rhythm Lock",
+  "keystroke_profile": {
+    "samples": [
+      {
+        "dwell_mean": 104.33333333333333,
+        "dwell_std": 31.85208871574289,
+        "flight_mean": 354.5,
+        "flight_std": 329.1244698691768,
+        "total_duration": 2129.0,
+        "key_count": 7,
+        "correction_ratio": 0.0,
+        "captured_at": "2026-04-17T10:40:10"
+      },
+      {
+        "dwell_mean": 101.83333333333333,
+        "dwell_std": 29.812842124754816,
+        "flight_mean": 347.6666666666667,
+        "flight_std": 294.5961454073846,
+        "total_duration": 2086.0,
+        "key_count": 7,
+        "correction_ratio": 0.0,
+        "captured_at": "2026-04-17T10:41:12"
+      },
+      {
+        "dwell_mean": 107.66666666666667,
+        "dwell_std": 43.66793891276401,
+        "flight_mean": 219.83333333333334,
+        "flight_std": 156.43893022163277,
+        "total_duration": 1320.0,
+        "key_count": 7,
+        "correction_ratio": 0.0,
+        "captured_at": "2026-04-17T10:44:14"
+      },
+      {
+        "dwell_mean": 117.16666666666667,
+        "dwell_std": 45.193718835942484,
+        "flight_mean": 399.1666666666667,
+        "flight_std": 485.8214406777681,
+        "total_duration": 2396.0,
+        "key_count": 7,
+        "correction_ratio": 0.0,
+        "captured_at": "2026-04-17T10:52:58"
+      },
+      {
+        "dwell_mean": 102.83333333333333,
+        "dwell_std": 38.976132297713804,
+        "flight_mean": 302.6666666666667,
+        "flight_std": 228.60276074934487,
+        "total_duration": 1815.0,
+        "key_count": 7,
+        "correction_ratio": 0.0,
+        "captured_at": "2026-04-17T11:03:01"
+      },
+      {
+        "dwell_mean": 107.66666666666667,
+        "dwell_std": 49.958871973743456,
+        "flight_mean": 363.8333333333333,
+        "flight_std": 241.1924657935143,
+        "total_duration": 2183.0,
+        "key_count": 7,
+        "correction_ratio": 0.0,
+        "captured_at": "2026-04-17T11:04:16"
+      },
+      {
+        "dwell_mean": 116.33333333333333,
+        "dwell_std": 25.772509040103607,
+        "flight_mean": 195.16666666666666,
+        "flight_std": 98.9501838749625,
+        "total_duration": 1171.0,
+        "key_count": 7,
+        "correction_ratio": 0.0,
+        "captured_at": "2026-04-17T11:07:57"
+      },
+      {
+        "dwell_mean": 97.66666666666667,
+        "dwell_std": 27.27432655243551,
+        "flight_mean": 273.8333333333333,
+        "flight_std": 233.7629972619467,
+        "total_duration": 1643.0,
+        "key_count": 7,
+        "correction_ratio": 0.0,
+        "captured_at": "2026-04-17T11:19:00"
+      }
+    ],
+    "sample_count": 8,
+    "last_score": 0.567,
+    "last_result": "VERIFIED",
+    "threshold": 3.4,
+    "minimum_training_samples": 5
+  }
+}

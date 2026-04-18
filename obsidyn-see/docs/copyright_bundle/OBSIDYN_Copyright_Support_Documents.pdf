@@ -1,0 +1,617 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [ 4 0 R 6 0 R 8 0 R 10 0 R 12 0 R ] /Count 5 >>
+endobj
+3 0 obj
+<< /Length 2758 >>
+stream
+BT
+/F1 8 Tf
+36 794 Td
+(#====================================================) Tj
+0 -14 Td
+(# ==== DOCUMENT: docs/copyright_bundle/README.txt ====) Tj
+0 -14 Td
+(#====================================================) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(OBSIDYN copyright bundle) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(This folder contains a filing-ready set of documents prepared from the) Tj
+0 -14 Td
+(source code located at:) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(D:\\OBSOSv2\\OBSOS\\obsidyn-see) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(Contents:) Tj
+0 -14 Td
+(- OBSIDYN_Source_Code_Deposit_First10_Last10.pdf) Tj
+0 -14 Td
+(- OBSIDYN_Source_Code_Full.pdf) Tj
+0 -14 Td
+(- OBSIDYN_Copyright_Filing_Checklist.txt) Tj
+0 -14 Td
+(- OBSIDYN_Form_XIV_Draft.txt) Tj
+0 -14 Td
+(- OBSIDYN_Statement_of_Originality.txt) Tj
+0 -14 Td
+(- OBSIDYN_Work_Description.txt) Tj
+0 -14 Td
+(- copyright_source_manifest.txt) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(Notes:) Tj
+0 -14 Td
+(- The source PDFs exclude node_modules, venv, build artifacts, data files,) Tj
+0 -14 Td
+(  and cache/generated files.) Tj
+0 -14 Td
+(- The deposit PDF is intended for the common software-source filing pattern) Tj
+0 -14 Td
+(  using the first 10 and last 10 pages of source code.) Tj
+0 -14 Td
+(- Review every document before filing, especially authorship, ownership,) Tj
+0 -14 Td
+(  publication status, and address details.) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(#================================================================================) Tj
+0 -14 Td
+(# ==== DOCUMENT: docs/copyright_bundle/OBSIDYN_Copyright_Filing_Checklist.txt ====) Tj
+0 -14 Td
+(#================================================================================) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(OBSIDYN copyright filing checklist) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(1. Confirm ownership) Tj
+0 -14 Td
+(- Confirm who owns the code: only you, co-authors, institute, employer, or a team.) Tj
+0 -14 Td
+(- Do not file as sole owner if any major code was jointly authored without agreement.) Tj
+0 -14 Td
+(- Do not include third-party code as your own authorship.) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(2. Confirm the work category) Tj
+0 -14 Td
+(- Category: Literary/ Dramatic Work) Tj
+0 -14 Td
+(- Class: Computer Software) Tj
+0 -14 Td
+(- Title of work: OBSIDYN) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(3. Confirm publication status) Tj
+0 -14 Td
+(- Decide whether the work is unpublished or published.) Tj
+0 -14 Td
+(- Use exact dates if already published or publicly distributed.) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(4. Keep the source-code deposit ready) Tj
+0 -14 Td
+(- Use OBSIDYN_Source_Code_Deposit_First10_Last10.pdf for filing.) Tj
+0 -14 Td
+(- Keep OBSIDYN_Source_Code_Full.pdf for your own record.) Tj
+0 -14 Td
+(- Source deposit excludes dependencies, virtual environments, and generated files.) Tj
+0 -14 Td
+() Tj
+ET
+endstream
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R >> >> /Contents 3 0 R >>
+endobj
+5 0 obj
+<< /Length 2646 >>
+stream
+BT
+/F1 8 Tf
+36 794 Td
+(5. Keep these support documents ready) Tj
+0 -14 Td
+(- OBSIDYN_Form_XIV_Draft.txt) Tj
+0 -14 Td
+(- OBSIDYN_Work_Description.txt) Tj
+0 -14 Td
+(- OBSIDYN_Statement_of_Originality.txt) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(6. Check originality claims) Tj
+0 -14 Td
+(- Claim the source code, UI flow, structure, text, and integration workflow.) Tj
+0 -14 Td
+(- Do not claim ownership over AES, Argon2id, PBKDF2, OpenCV, Pillow, Electron, or other public t) Tj
+0 -14 Td
+(ools/libraries.) Tj
+0 -14 Td
+(- Do not claim ownership over general ideas like steganography or behavioral authentication in t) Tj
+0 -14 Td
+(he abstract.) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(7. Review the form carefully) Tj
+0 -14 Td
+(- Title of work) Tj
+0 -14 Td
+(- Name, nationality, and address of author) Tj
+0 -14 Td
+(- Name, nationality, and address of applicant) Tj
+0 -14 Td
+(- Statement whether author and applicant are same or different) Tj
+0 -14 Td
+(- Whether the work is published or unpublished) Tj
+0 -14 Td
+(- Year and country of first publication, if applicable) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(8. Keep evidence of authorship) Tj
+0 -14 Td
+(- Local project folder with timestamps) Tj
+0 -14 Td
+(- Development notes, screenshots, design notes, or commit history if available) Tj
+0 -14 Td
+(- Original working files and buildable code) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(9. Exclude risky material from the deposit copy) Tj
+0 -14 Td
+(- node_modules) Tj
+0 -14 Td
+(- venv / venv_old) Tj
+0 -14 Td
+(- __pycache__) Tj
+0 -14 Td
+(- build output) Tj
+0 -14 Td
+(- data created during app use) Tj
+0 -14 Td
+(- config secrets or sensitive runtime artifacts) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(10. Final review before upload) Tj
+0 -14 Td
+(- Open the deposit PDF and verify it is readable) Tj
+0 -14 Td
+(- Check that the title OBSIDYN appears clearly in the supporting docs) Tj
+0 -14 Td
+(- Check that addresses and dates match your filing details exactly) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(Practical bundle for filing:) Tj
+0 -14 Td
+(- Upload source PDF: OBSIDYN_Source_Code_Deposit_First10_Last10.pdf) Tj
+0 -14 Td
+(- Use the draft text files here to fill Form XIV and related details manually) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(#====================================================================) Tj
+0 -14 Td
+(# ==== DOCUMENT: docs/copyright_bundle/OBSIDYN_Form_XIV_Draft.txt ====) Tj
+0 -14 Td
+(#====================================================================) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(Draft content for Form XIV and software particulars) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(Title of the work:) Tj
+0 -14 Td
+(OBSIDYN) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(Class of the work:) Tj
+0 -14 Td
+(Computer Software) Tj
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 2192 >>
+stream
+BT
+/F1 8 Tf
+36 794 Td
+() Tj
+0 -14 Td
+(Nature of the work:) Tj
+0 -14 Td
+(A desktop software system for protected data storage, behavioral authentication,) Tj
+0 -14 Td
+(visual recovery, covert data concealment, secure deletion, decoy-based alerting,) Tj
+0 -14 Td
+(and host activity monitoring.) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(Language:) Tj
+0 -14 Td
+(English) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(Name of author:) Tj
+0 -14 Td
+([Fill your full legal name]) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(Nationality of author:) Tj
+0 -14 Td
+([Fill your nationality]) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(Address of author:) Tj
+0 -14 Td
+([Fill your complete postal address]) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(Whether the author is deceased:) Tj
+0 -14 Td
+(No) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(Whether the work is published or unpublished:) Tj
+0 -14 Td
+([Fill one only: Unpublished / Published]) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(If published, year and country of first publication:) Tj
+0 -14 Td
+([Fill if applicable]) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(Name of applicant:) Tj
+0 -14 Td
+([Usually same as author if filing personally]) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(Nationality of applicant:) Tj
+0 -14 Td
+([Fill your nationality]) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(Address of applicant:) Tj
+0 -14 Td
+([Fill your complete postal address]) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(Whether applicant is the author, owner, assignee, or licensee:) Tj
+0 -14 Td
+([Usually Author and Owner, if true]) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(Statement of authorship:) Tj
+0 -14 Td
+(The applicant claims authorship in the original source code, user-interface) Tj
+0 -14 Td
+(expression, workflow logic, file and vault management logic, behavioral) Tj
+0 -14 Td
+(verification flow, visual recovery workflow, concealed-data handling workflow,) Tj
+0 -14 Td
+(monitoring integration, documentation text, and the overall software structure) Tj
+0 -14 Td
+(of OBSIDYN.) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(Statement of limitation:) Tj
+0 -14 Td
+(No claim is made over third-party libraries, public cryptographic primitives,) Tj
+0 -14 Td
+(standard algorithms, or external dependency code used by the software.) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(Year of completion:) Tj
+0 -14 Td
+(2026) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(Country of origin:) Tj
+ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Length 3292 >>
+stream
+BT
+/F1 8 Tf
+36 794 Td
+(India) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(Brief note for software description:) Tj
+0 -14 Td
+(OBSIDYN is a desktop software application comprising an Electron-based user) Tj
+0 -14 Td
+(interface and a Python-based security engine. The software provides encrypted) Tj
+0 -14 Td
+(vault operations for files and folders, keystroke-pattern verification, visual) Tj
+0 -14 Td
+(recovery enrollment and verification, hidden-data embedding and extraction) Tj
+0 -14 Td
+(inside images, decoy asset deployment, host-process activity tracing, encrypted) Tj
+0 -14 Td
+(operator notes, and secure file destruction workflows.) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(Deposit copy attached:) Tj
+0 -14 Td
+(OBSIDYN_Source_Code_Deposit_First10_Last10.pdf) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(Important:) Tj
+0 -14 Td
+(- Replace every bracketed field before filing.) Tj
+0 -14 Td
+(- Keep wording consistent with your publication status and ownership facts.) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(#==============================================================================) Tj
+0 -14 Td
+(# ==== DOCUMENT: docs/copyright_bundle/OBSIDYN_Statement_of_Originality.txt ====) Tj
+0 -14 Td
+(#==============================================================================) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(Statement of originality for OBSIDYN) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(OBSIDYN is an original software work expressed through source code, interface) Tj
+0 -14 Td
+(layout, workflow design, descriptive text, and module integration authored for) Tj
+0 -14 Td
+(the purpose of secure data handling on a desktop environment.) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(The originality claimed in this work lies in the specific implementation and) Tj
+0 -14 Td
+(arrangement of the following software elements:) Tj
+0 -14 Td
+(- encrypted vault management for files and folders) Tj
+0 -14 Td
+(- behavioral login verification through typing-pattern processing) Tj
+0 -14 Td
+(- visual recovery flow using face and custom hand-signature capture) Tj
+0 -14 Td
+(- image-based concealed-data embedding, extraction, and analysis workflow) Tj
+0 -14 Td
+(- decoy asset and alert-management workflow) Tj
+0 -14 Td
+(- host-process activity tracing and display workflow) Tj
+0 -14 Td
+(- operator profile and encrypted note-management workflow) Tj
+0 -14 Td
+(- secure file-destruction workflow) Tj
+0 -14 Td
+(- Electron-to-Python command orchestration and desktop interface behavior) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(The claim of originality is limited to the author's own expression in source) Tj
+0 -14 Td
+(code, software structure, control flow, interface text, visual layout, and) Tj
+0 -14 Td
+(integration design.) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(No claim of ownership is made over:) Tj
+0 -14 Td
+(- third-party libraries or dependency packages) Tj
+0 -14 Td
+(- Electron, Python, OpenCV, Pillow, NumPy, or other external frameworks) Tj
+0 -14 Td
+(- public cryptographic primitives or standard algorithms) Tj
+0 -14 Td
+(- general concepts such as encryption, steganography, behavioral authentication,) Tj
+0 -14 Td
+(  or secure deletion in the abstract) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(The work should therefore be understood as an original software implementation) Tj
+0 -14 Td
+(and integration of multiple defensive and privacy-oriented workflows under the) Tj
+0 -14 Td
+(title OBSIDYN.) Tj
+ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R >> >> /Contents 9 0 R >>
+endobj
+11 0 obj
+<< /Length 2786 >>
+stream
+BT
+/F1 8 Tf
+36 794 Td
+() Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(#======================================================================) Tj
+0 -14 Td
+(# ==== DOCUMENT: docs/copyright_bundle/OBSIDYN_Work_Description.txt ====) Tj
+0 -14 Td
+(#======================================================================) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(Work description for OBSIDYN) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(Title:) Tj
+0 -14 Td
+(OBSIDYN) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(Type of work:) Tj
+0 -14 Td
+(Computer Software) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(Short description:) Tj
+0 -14 Td
+(OBSIDYN is a desktop software application designed for secure handling of) Tj
+0 -14 Td
+(sensitive user data. It combines encrypted vault storage, behavioral login) Tj
+0 -14 Td
+(verification, visual recovery, image-based concealed-data workflows, decoy) Tj
+0 -14 Td
+(asset handling, host-process monitoring, encrypted operator notes, and secure) Tj
+0 -14 Td
+(file destruction within one integrated application.) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(Architecture summary:) Tj
+0 -14 Td
+(The software is composed of a desktop user interface built with Electron and a) Tj
+0 -14 Td
+(backend security engine built in Python. The user interface manages interaction,) Tj
+0 -14 Td
+(file selection, and operational views. The backend performs authentication,) Tj
+0 -14 Td
+(key derivation, encrypted vault operations, visual recovery processing,) Tj
+0 -14 Td
+(concealed-data processing, monitoring, and secure deletion.) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(Main functional modules:) Tj
+0 -14 Td
+(1. Encrypted vault for file and folder sealing and restoration.) Tj
+0 -14 Td
+(2. Rhythm-based behavioral verification during login.) Tj
+0 -14 Td
+(3. Visual recovery workflow using face and hand-signature enrollment.) Tj
+0 -14 Td
+(4. Steganography module for hidden-data embedding and extraction in images.) Tj
+0 -14 Td
+(5. Decoy and honeyfile workflow for suspicious-access detection.) Tj
+0 -14 Td
+(6. System-monitoring workflow for process-activity tracing.) Tj
+0 -14 Td
+(7. Operator profile and encrypted-note management.) Tj
+0 -14 Td
+(8. Secure shredding workflow for irreversible file destruction.) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(Original contribution:) Tj
+0 -14 Td
+(The originality of OBSIDYN lies in the source-code implementation, application) Tj
+0 -14 Td
+(structure, module composition, desktop interaction flow, and the coordinated) Tj
+0 -14 Td
+(integration of its protective and concealment-oriented workflows.) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(Scope of claim:) Tj
+0 -14 Td
+(The claim is made over the original software expression contained in the source) Tj
+0 -14 Td
+(code and interface design of OBSIDYN, and not over public algorithms,) Tj
+0 -14 Td
+(third-party libraries, or general ideas considered separately from the code.) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+() Tj
+ET
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R >> >> /Contents 11 0 R >>
+endobj
+13 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+xref
+0 14
+0000000000 65535 f 
+0000000015 00000 n 
+0000000083 00000 n 
+0000000168 00000 n 
+0000002978 00000 n 
+0000003104 00000 n 
+0000005802 00000 n 
+0000005928 00000 n 
+0000008172 00000 n 
+0000008298 00000 n 
+0000011642 00000 n 
+0000011769 00000 n 
+0000014608 00000 n 
+0000014736 00000 n 
+trailer
+<< /Size 14 /Root 13 0 R >>
+startxref
+14786
+%%EOF

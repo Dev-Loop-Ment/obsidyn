@@ -1,0 +1,2382 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [ 4 0 R 6 0 R 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R 20 0 R 22 0 R 24 0 R 26 0 R 28 0 R 30 0 R 32 0 R 34 0 R 36 0 R 38 0 R 40 0 R 42 0 R ] /Count 20 >>
+endobj
+3 0 obj
+<< /Length 2881 >>
+stream
+BT
+/F1 8 Tf
+36 794 Td
+(#==================================) Tj
+0 -14 Td
+(# ==== FILE: engine/__init__.py ====) Tj
+0 -14 Td
+(#==================================) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(0001: """OBSIDYN Security Engine""") Tj
+0 -14 Td
+(0002: __version__ = "1.0.0") Tj
+0 -14 Td
+() Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(#=======================================) Tj
+0 -14 Td
+(# ==== FILE: engine/auth/__init__.py ====) Tj
+0 -14 Td
+(#=======================================) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(0001: """Authentication package.""") Tj
+0 -14 Td
+(0002: ) Tj
+0 -14 Td
+(0003: __all__ = ["Authenticator", "PasswordHasher", "RhythmProfile", "VisualRecoveryManager"]) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(#============================================) Tj
+0 -14 Td
+(# ==== FILE: engine/auth/authenticator.py ====) Tj
+0 -14 Td
+(#============================================) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(0001: """Authentication logic.""") Tj
+0 -14 Td
+(0002: from .visual_recovery import VisualRecoveryManager) Tj
+0 -14 Td
+(0003: from .password_hasher import PasswordHasher) Tj
+0 -14 Td
+(0004: from .rhythm_profile import RhythmProfile) Tj
+0 -14 Td
+(0005: from crypto.key_derivation import KeyDerivation) Tj
+0 -14 Td
+(0006: from core.session import Session) Tj
+0 -14 Td
+(0007: from utils.logger import log, log_exception) Tj
+0 -14 Td
+(0008: ) Tj
+0 -14 Td
+(0009: ) Tj
+0 -14 Td
+(0010: class Authenticator:) Tj
+0 -14 Td
+(0011:     """Handles user authentication.""") Tj
+0 -14 Td
+(0012: ) Tj
+0 -14 Td
+(0013:     def __init__\(self\):) Tj
+0 -14 Td
+(0014:         self.password_hasher = PasswordHasher\(\)) Tj
+0 -14 Td
+(0015:         self.rhythm_profile = RhythmProfile\(\)) Tj
+0 -14 Td
+(0016:         self.visual_recovery = VisualRecoveryManager\(\)) Tj
+0 -14 Td
+(0017:         self.key_derivation = KeyDerivation\(\)) Tj
+0 -14 Td
+(0018:         self.session = Session\(\)) Tj
+0 -14 Td
+(0019:         self.session_key = None) Tj
+0 -14 Td
+(0020:         self.failed_password_attempts = 0) Tj
+0 -14 Td
+(0021: ) Tj
+0 -14 Td
+(0022:     def authenticate\(self, password_hash, keystroke_sample=None, recovery_payload=None\):) Tj
+0 -14 Td
+(0023:         """Authenticate user with master key, Rhythm Lock, and optional visual recovery."") Tj
+0 -14 Td
+(") Tj
+0 -14 Td
+(0024:         try:) Tj
+0 -14 Td
+(0025:             if not self.rhythm_profile.has_master_identity\(\):) Tj
+0 -14 Td
+(0026:                 behavioral = self.rhythm_profile.enroll_identity\(password_hash, keystroke_) Tj
+0 -14 Td
+(sample\)) Tj
+0 -14 Td
+(0027:                 self.session_key = self.key_derivation.derive_key\(password_hash\)) Tj
+0 -14 Td
+(0028:                 self.session.set_session_key\(self.session_key\)) Tj
+0 -14 Td
+(0029:                 self.failed_password_attempts = 0) Tj
+0 -14 Td
+(0030:                 return True, behavioral.get\("message", "Master identity enrolled"\), behavi) Tj
+0 -14 Td
+(oral) Tj
+ET
+endstream
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R >> >> /Contents 3 0 R >>
+endobj
+5 0 obj
+<< /Length 3900 >>
+stream
+BT
+/F1 8 Tf
+36 794 Td
+(0031: ) Tj
+0 -14 Td
+(0032:             if not self.rhythm_profile.master_hash_matches\(password_hash\):) Tj
+0 -14 Td
+(0033:                 self.failed_password_attempts += 1) Tj
+0 -14 Td
+(0034:                 behavioral = self.rhythm_profile.reject_master_hash\(\)) Tj
+0 -14 Td
+(0035:                 behavioral.update\(self._recovery_gate_status\(\)\)) Tj
+0 -14 Td
+(0036:                 behavioral["visual_recovery"] = self.visual_recovery.get_status\(\)) Tj
+0 -14 Td
+(0037:                 log\("[AUTH] Authentication failed", level="ERROR"\)) Tj
+0 -14 Td
+(0038:                 return False, behavioral.get\("message", "Authentication failed"\), behavior) Tj
+0 -14 Td
+(al) Tj
+0 -14 Td
+(0039: ) Tj
+0 -14 Td
+(0040:             candidate_key = self.key_derivation.derive_key\(password_hash\)) Tj
+0 -14 Td
+(0041:             behavioral = self.rhythm_profile.evaluate_sample\(keystroke_sample\)) Tj
+0 -14 Td
+(0042:             if not behavioral.get\("accepted"\) and recovery_payload:) Tj
+0 -14 Td
+(0043:                 recovery_status = self.visual_recovery.verify\() Tj
+0 -14 Td
+(0044:                     recovery_payload.get\("face_image"\),) Tj
+0 -14 Td
+(0045:                     recovery_payload.get\("gesture_image"\),) Tj
+0 -14 Td
+(0046:                 \)) Tj
+0 -14 Td
+(0047:                 if recovery_status.get\("accepted"\):) Tj
+0 -14 Td
+(0048:                     behavioral = self.rhythm_profile.accept_recovery_override\(keystroke_sa) Tj
+0 -14 Td
+(mple\)) Tj
+0 -14 Td
+(0049:                     behavioral["recovery_status"] = recovery_status) Tj
+0 -14 Td
+(0050:                 else:) Tj
+0 -14 Td
+(0051:                     behavioral["recovery_status"] = recovery_status) Tj
+0 -14 Td
+(0052: ) Tj
+0 -14 Td
+(0053:             if behavioral.get\("accepted"\):) Tj
+0 -14 Td
+(0054:                 self.session_key = candidate_key) Tj
+0 -14 Td
+(0055:                 self.session.set_session_key\(self.session_key\)) Tj
+0 -14 Td
+(0056:                 self.failed_password_attempts = 0) Tj
+0 -14 Td
+(0057:                 log\("[AUTH] Authentication successful", level="DEBUG"\)) Tj
+0 -14 Td
+(0058:                 return True, behavioral.get\("message", "Authentication successful"\), behav) Tj
+0 -14 Td
+(ioral) Tj
+0 -14 Td
+(0059: ) Tj
+0 -14 Td
+(0060:             log\("[AUTH] Authentication failed", level="ERROR"\)) Tj
+0 -14 Td
+(0061:             return False, behavioral.get\("message", "Authentication failed"\), behavioral) Tj
+0 -14 Td
+(0062:         except Exception as exc:) Tj
+0 -14 Td
+(0063:             error_msg = f"Authentication error: {exc}") Tj
+0 -14 Td
+(0064:             log_exception\(f"[AUTH] {error_msg}", exc\)) Tj
+0 -14 Td
+(0065:             return False, error_msg, self.rhythm_profile.get_status\(\)) Tj
+0 -14 Td
+(0066: ) Tj
+0 -14 Td
+(0067:     def authenticate_visual_recovery\(self, recovery_payload\):) Tj
+0 -14 Td
+(0068:         """Authenticate using visual recovery without a password.""") Tj
+0 -14 Td
+(0069:         try:) Tj
+0 -14 Td
+(0070:             gate_status = self._recovery_gate_status\(\)) Tj
+0 -14 Td
+(0071:             if not gate_status["visual_recovery_allowed"]:) Tj
+0 -14 Td
+(0072:                 gate_status["visual_recovery"] = self.visual_recovery.get_status\(\)) Tj
+0 -14 Td
+(0073:                 return False, "Visual recovery is not enrolled", gate_status) Tj
+0 -14 Td
+(0074: ) Tj
+0 -14 Td
+(0075:             recovery_status = self.visual_recovery.verify\() Tj
+0 -14 Td
+(0076:                 recovery_payload.get\("face_image"\),) Tj
+0 -14 Td
+(0077:                 recovery_payload.get\("gesture_image"\),) Tj
+0 -14 Td
+(0078:             \)) Tj
+0 -14 Td
+(0079:             if not recovery_status.get\("accepted"\):) Tj
+0 -14 Td
+(0080:                 recovery_status.update\(gate_status\)) Tj
+0 -14 Td
+(0081:                 recovery_status["visual_recovery"] = self.visual_recovery.get_status\(\)) Tj
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 3591 >>
+stream
+BT
+/F1 8 Tf
+36 794 Td
+(0082:                 return False, recovery_status.get\("message", "Visual recovery mismatch"\), ) Tj
+0 -14 Td
+(recovery_status) Tj
+0 -14 Td
+(0083: ) Tj
+0 -14 Td
+(0084:             master_hash = recovery_status.get\("master_hash"\)) Tj
+0 -14 Td
+(0085:             if not master_hash:) Tj
+0 -14 Td
+(0086:                 raise ValueError\("Recovery profile is missing the enrolled master hash"\)) Tj
+0 -14 Td
+(0087: ) Tj
+0 -14 Td
+(0088:             self.session_key = self.key_derivation.derive_key\(master_hash\)) Tj
+0 -14 Td
+(0089:             self.session.set_session_key\(self.session_key\)) Tj
+0 -14 Td
+(0090:             self.failed_password_attempts = 0) Tj
+0 -14 Td
+(0091:             behavioral = self.rhythm_profile.accept_recovery_override\(None\)) Tj
+0 -14 Td
+(0092:             behavioral["recovery_status"] = recovery_status) Tj
+0 -14 Td
+(0093:             behavioral["visual_recovery"] = self.visual_recovery.get_status\(\)) Tj
+0 -14 Td
+(0094:             behavioral.update\(self._recovery_gate_status\(\)\)) Tj
+0 -14 Td
+(0095:             return True, "Visual recovery session established", behavioral) Tj
+0 -14 Td
+(0096:         except Exception as exc:) Tj
+0 -14 Td
+(0097:             error_msg = f"Visual recovery error: {exc}") Tj
+0 -14 Td
+(0098:             log_exception\(f"[AUTH] {error_msg}", exc\)) Tj
+0 -14 Td
+(0099:             status = self.get_behavioral_status\(\)) Tj
+0 -14 Td
+(0100:             return False, error_msg, status) Tj
+0 -14 Td
+(0101: ) Tj
+0 -14 Td
+(0102:     def get_session_key\(self\):) Tj
+0 -14 Td
+(0103:         """Get derived session key.""") Tj
+0 -14 Td
+(0104:         return self.session_key) Tj
+0 -14 Td
+(0105: ) Tj
+0 -14 Td
+(0106:     def get_behavioral_status\(self\):) Tj
+0 -14 Td
+(0107:         """Get the current Rhythm Lock state.""") Tj
+0 -14 Td
+(0108:         status = self.rhythm_profile.get_status\(\)) Tj
+0 -14 Td
+(0109:         status["visual_recovery"] = self.visual_recovery.get_status\(self.session_key\)) Tj
+0 -14 Td
+(0110:         status.update\(self._recovery_gate_status\(\)\)) Tj
+0 -14 Td
+(0111:         return status) Tj
+0 -14 Td
+(0112: ) Tj
+0 -14 Td
+(0113:     def update_rhythm_policy\(self, minimum_training_samples=None, threshold=None\):) Tj
+0 -14 Td
+(0114:         """Update Rhythm Lock configuration.""") Tj
+0 -14 Td
+(0115:         status = self.rhythm_profile.update_policy\(minimum_training_samples, threshold\)) Tj
+0 -14 Td
+(0116:         status["visual_recovery"] = self.visual_recovery.get_status\(self.session_key\)) Tj
+0 -14 Td
+(0117:         return status) Tj
+0 -14 Td
+(0118: ) Tj
+0 -14 Td
+(0119:     def enroll_visual_recovery\(self, face_image, gesture_image, gesture_label\):) Tj
+0 -14 Td
+(0120:         """Enroll the visual recovery signature using the active session key.""") Tj
+0 -14 Td
+(0121:         if not self.session_key:) Tj
+0 -14 Td
+(0122:             raise ValueError\("Authentication required"\)) Tj
+0 -14 Td
+(0123:         return self.visual_recovery.enroll\() Tj
+0 -14 Td
+(0124:             self.rhythm_profile.get_master_hash\(\),) Tj
+0 -14 Td
+(0125:             face_image,) Tj
+0 -14 Td
+(0126:             gesture_image,) Tj
+0 -14 Td
+(0127:             gesture_label,) Tj
+0 -14 Td
+(0128:         \)) Tj
+0 -14 Td
+(0129: ) Tj
+0 -14 Td
+(0130:     def delete_visual_recovery\(self\):) Tj
+0 -14 Td
+(0131:         """Delete the enrolled visual recovery signature.""") Tj
+0 -14 Td
+(0132:         return self.visual_recovery.delete_profile\(\)) Tj
+0 -14 Td
+(0133: ) Tj
+0 -14 Td
+(0134:     def rotate_master_key\(self, current_password_hash, new_password_hash\):) Tj
+ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Length 2825 >>
+stream
+BT
+/F1 8 Tf
+36 794 Td
+(0135:         """Rotate the master key and reset behavioral training.""") Tj
+0 -14 Td
+(0136:         if not self.session_key:) Tj
+0 -14 Td
+(0137:             raise ValueError\("Authentication required"\)) Tj
+0 -14 Td
+(0138: ) Tj
+0 -14 Td
+(0139:         success, response = self.rhythm_profile.rotate_identity\() Tj
+0 -14 Td
+(0140:             current_password_hash,) Tj
+0 -14 Td
+(0141:             new_password_hash,) Tj
+0 -14 Td
+(0142:             reset_samples=True,) Tj
+0 -14 Td
+(0143:         \)) Tj
+0 -14 Td
+(0144:         if not success:) Tj
+0 -14 Td
+(0145:             return False, response) Tj
+0 -14 Td
+(0146: ) Tj
+0 -14 Td
+(0147:         old_key = self.session_key) Tj
+0 -14 Td
+(0148:         new_key = self.key_derivation.derive_key\(new_password_hash\)) Tj
+0 -14 Td
+(0149:         self.visual_recovery.rotate_master_hash\(current_password_hash, new_password_hash\)) Tj
+0 -14 Td
+(0150:         self.session_key = new_key) Tj
+0 -14 Td
+(0151:         self.session.set_session_key\(new_key\)) Tj
+0 -14 Td
+(0152:         return True, {) Tj
+0 -14 Td
+(0153:             "message": response.get\("message"\),) Tj
+0 -14 Td
+(0154:             "old_key": old_key,) Tj
+0 -14 Td
+(0155:             "new_key": new_key,) Tj
+0 -14 Td
+(0156:             "status": self.get_behavioral_status\(\),) Tj
+0 -14 Td
+(0157:         }) Tj
+0 -14 Td
+(0158: ) Tj
+0 -14 Td
+(0159:     def logout\(self\):) Tj
+0 -14 Td
+(0160:         """Clear authentication.""") Tj
+0 -14 Td
+(0161:         self.session_key = None) Tj
+0 -14 Td
+(0162:         self.session.reset\(\)) Tj
+0 -14 Td
+(0163: ) Tj
+0 -14 Td
+(0164:     def _recovery_gate_status\(self\):) Tj
+0 -14 Td
+(0165:         configured = self.visual_recovery.get_status\(\).get\("configured", False\)) Tj
+0 -14 Td
+(0166:         return {) Tj
+0 -14 Td
+(0167:             "failed_password_attempts": self.failed_password_attempts,) Tj
+0 -14 Td
+(0168:             "visual_recovery_allowed": configured,) Tj
+0 -14 Td
+(0169:             "visual_recovery_trigger_attempts": 0,) Tj
+0 -14 Td
+(0170:         }) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(#==============================================) Tj
+0 -14 Td
+(# ==== FILE: engine/auth/password_hasher.py ====) Tj
+0 -14 Td
+(#==============================================) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(0001: """Password hashing utilities""") Tj
+0 -14 Td
+(0002: import hashlib) Tj
+0 -14 Td
+(0003: ) Tj
+0 -14 Td
+(0004: class PasswordHasher:) Tj
+0 -14 Td
+(0005:     """Handles password hashing""") Tj
+0 -14 Td
+(0006: ) Tj
+0 -14 Td
+(0007:     @staticmethod) Tj
+0 -14 Td
+(0008:     def hash_password\(password\):) Tj
+0 -14 Td
+(0009:         """Hash password using SHA-256""") Tj
+0 -14 Td
+(0010:         return hashlib.sha256\(password.encode\('utf-8'\)\).hexdigest\(\)) Tj
+0 -14 Td
+(0011: ) Tj
+0 -14 Td
+(0012:     @staticmethod) Tj
+ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R >> >> /Contents 9 0 R >>
+endobj
+11 0 obj
+<< /Length 2686 >>
+stream
+BT
+/F1 8 Tf
+36 794 Td
+(0013:     def verify_password\(password, hash_value\):) Tj
+0 -14 Td
+(0014:         """Verify password against hash""") Tj
+0 -14 Td
+(0015:         return hashlib.sha256\(password.encode\('utf-8'\)\).hexdigest\(\) == hash_value) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(#=============================================) Tj
+0 -14 Td
+(# ==== FILE: engine/auth/rhythm_profile.py ====) Tj
+0 -14 Td
+(#=============================================) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(0001: """Behavioral keystroke profile management for Rhythm Lock.""") Tj
+0 -14 Td
+(0002: import hmac) Tj
+0 -14 Td
+(0003: import math) Tj
+0 -14 Td
+(0004: import os) Tj
+0 -14 Td
+(0005: from datetime import datetime) Tj
+0 -14 Td
+(0006: ) Tj
+0 -14 Td
+(0007: from utils.file_utils import FileUtils) Tj
+0 -14 Td
+(0008: from utils.logger import log_exception) Tj
+0 -14 Td
+(0009: ) Tj
+0 -14 Td
+(0010: ) Tj
+0 -14 Td
+(0011: class RhythmProfile:) Tj
+0 -14 Td
+(0012:     """Stores and evaluates keystroke dynamics for the master identity.""") Tj
+0 -14 Td
+(0013: ) Tj
+0 -14 Td
+(0014:     MINIMUM_TRAINING_SAMPLES = 5) Tj
+0 -14 Td
+(0015:     MAX_SAMPLES = 20) Tj
+0 -14 Td
+(0016:     THRESHOLD = 3.4) Tj
+0 -14 Td
+(0017:     METRIC_KEYS = \() Tj
+0 -14 Td
+(0018:         "dwell_mean",) Tj
+0 -14 Td
+(0019:         "dwell_std",) Tj
+0 -14 Td
+(0020:         "flight_mean",) Tj
+0 -14 Td
+(0021:         "flight_std",) Tj
+0 -14 Td
+(0022:         "total_duration",) Tj
+0 -14 Td
+(0023:         "correction_ratio",) Tj
+0 -14 Td
+(0024:     \)) Tj
+0 -14 Td
+(0025: ) Tj
+0 -14 Td
+(0026:     def __init__\(self\):) Tj
+0 -14 Td
+(0027:         self.profile_path = self._get_profile_path\(\)) Tj
+0 -14 Td
+(0028:         self.profile = self._load_profile\(\)) Tj
+0 -14 Td
+(0029: ) Tj
+0 -14 Td
+(0030:     def _get_profile_path\(self\):) Tj
+0 -14 Td
+(0031:         engine_dir = os.path.dirname\(os.path.dirname\(os.path.abspath\(__file__\)\)\)) Tj
+0 -14 Td
+(0032:         project_root = os.path.dirname\(engine_dir\)) Tj
+0 -14 Td
+(0033:         return os.path.join\(project_root, "config", "auth_profile.json"\)) Tj
+0 -14 Td
+(0034: ) Tj
+0 -14 Td
+(0035:     def _default_profile\(self\):) Tj
+0 -14 Td
+(0036:         return {) Tj
+0 -14 Td
+(0037:             "master_hash": None,) Tj
+0 -14 Td
+(0038:             "created_at": None,) Tj
+0 -14 Td
+(0039:             "updated_at": None,) Tj
+0 -14 Td
+(0040:             "lock_name": "Rhythm Lock",) Tj
+0 -14 Td
+(0041:             "keystroke_profile": {) Tj
+0 -14 Td
+(0042:                 "samples": [],) Tj
+0 -14 Td
+(0043:                 "sample_count": 0,) Tj
+0 -14 Td
+(0044:                 "last_score": None,) Tj
+0 -14 Td
+(0045:                 "last_result": "UNINITIALIZED",) Tj
+ET
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R >> >> /Contents 11 0 R >>
+endobj
+13 0 obj
+<< /Length 3427 >>
+stream
+BT
+/F1 8 Tf
+36 794 Td
+(0046:                 "threshold": self.THRESHOLD,) Tj
+0 -14 Td
+(0047:                 "minimum_training_samples": self.MINIMUM_TRAINING_SAMPLES,) Tj
+0 -14 Td
+(0048:             },) Tj
+0 -14 Td
+(0049:         }) Tj
+0 -14 Td
+(0050: ) Tj
+0 -14 Td
+(0051:     def _load_profile\(self\):) Tj
+0 -14 Td
+(0052:         if not os.path.exists\(self.profile_path\):) Tj
+0 -14 Td
+(0053:             return self._default_profile\(\)) Tj
+0 -14 Td
+(0054: ) Tj
+0 -14 Td
+(0055:         try:) Tj
+0 -14 Td
+(0056:             import json) Tj
+0 -14 Td
+(0057: ) Tj
+0 -14 Td
+(0058:             loaded = FileUtils.read_file\(self.profile_path\)) Tj
+0 -14 Td
+(0059:             parsed = json.loads\(loaded.decode\("utf-8"\)\)) Tj
+0 -14 Td
+(0060:             profile = self._default_profile\(\)) Tj
+0 -14 Td
+(0061:             if isinstance\(parsed, dict\):) Tj
+0 -14 Td
+(0062:                 profile.update\(parsed\)) Tj
+0 -14 Td
+(0063:                 if isinstance\(parsed.get\("keystroke_profile"\), dict\):) Tj
+0 -14 Td
+(0064:                     profile["keystroke_profile"].update\(parsed["keystroke_profile"]\)) Tj
+0 -14 Td
+(0065:             return profile) Tj
+0 -14 Td
+(0066:         except Exception as exc:) Tj
+0 -14 Td
+(0067:             log_exception\(f"[RHYTHM] Error loading profile: {exc}", exc\)) Tj
+0 -14 Td
+(0068:             return self._default_profile\(\)) Tj
+0 -14 Td
+(0069: ) Tj
+0 -14 Td
+(0070:     def _save_profile\(self\):) Tj
+0 -14 Td
+(0071:         self.profile["updated_at"] = datetime.utcnow\(\).isoformat\(timespec="seconds"\)) Tj
+0 -14 Td
+(0072:         FileUtils.write_json\(self.profile_path, self.profile\)) Tj
+0 -14 Td
+(0073: ) Tj
+0 -14 Td
+(0074:     def has_master_identity\(self\):) Tj
+0 -14 Td
+(0075:         return bool\(self.profile.get\("master_hash"\)\)) Tj
+0 -14 Td
+(0076: ) Tj
+0 -14 Td
+(0077:     def get_master_hash\(self\):) Tj
+0 -14 Td
+(0078:         """Return the currently enrolled master hash.""") Tj
+0 -14 Td
+(0079:         return self.profile.get\("master_hash"\)) Tj
+0 -14 Td
+(0080: ) Tj
+0 -14 Td
+(0081:     def get_status\(self\):) Tj
+0 -14 Td
+(0082:         key_profile = self.profile["keystroke_profile"]) Tj
+0 -14 Td
+(0083:         return {) Tj
+0 -14 Td
+(0084:             "configured": self.has_master_identity\(\),) Tj
+0 -14 Td
+(0085:             "lock_name": self.profile.get\("lock_name", "Rhythm Lock"\),) Tj
+0 -14 Td
+(0086:             "sample_count": key_profile.get\("sample_count", 0\),) Tj
+0 -14 Td
+(0087:             "minimum_training_samples": key_profile.get\() Tj
+0 -14 Td
+(0088:                 "minimum_training_samples", self.MINIMUM_TRAINING_SAMPLES) Tj
+0 -14 Td
+(0089:             \),) Tj
+0 -14 Td
+(0090:             "enforcement_ready": key_profile.get\("sample_count", 0\)) Tj
+0 -14 Td
+(0091:             >= key_profile.get\("minimum_training_samples", self.MINIMUM_TRAINING_SAMPLES\),) Tj
+0 -14 Td
+(0092:             "last_score": key_profile.get\("last_score"\),) Tj
+0 -14 Td
+(0093:             "last_result": key_profile.get\("last_result"\),) Tj
+0 -14 Td
+(0094:             "threshold": key_profile.get\("threshold", self.THRESHOLD\),) Tj
+0 -14 Td
+(0095:         }) Tj
+0 -14 Td
+(0096: ) Tj
+0 -14 Td
+(0097:     def enroll_identity\(self, password_hash, keystroke_sample=None\):) Tj
+0 -14 Td
+(0098:         """Create the initial master identity and first training sample.""") Tj
+0 -14 Td
+(0099:         if not self.has_master_identity\(\):) Tj
+ET
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R >> >> /Contents 13 0 R >>
+endobj
+15 0 obj
+<< /Length 3408 >>
+stream
+BT
+/F1 8 Tf
+36 794 Td
+(0100:             self.profile["master_hash"] = password_hash) Tj
+0 -14 Td
+(0101:             self.profile["created_at"] = datetime.utcnow\(\).isoformat\(timespec="seconds"\)) Tj
+0 -14 Td
+(0102:             result = self._record_training_sample\(keystroke_sample, "ENROLLED"\)) Tj
+0 -14 Td
+(0103:             self._save_profile\(\)) Tj
+0 -14 Td
+(0104:             return result) Tj
+0 -14 Td
+(0105:         raise ValueError\("Master identity already exists"\)) Tj
+0 -14 Td
+(0106: ) Tj
+0 -14 Td
+(0107:     def master_hash_matches\(self, password_hash\):) Tj
+0 -14 Td
+(0108:         """Check whether the supplied hash matches the enrolled master identity.""") Tj
+0 -14 Td
+(0109:         stored_hash = self.profile.get\("master_hash"\)) Tj
+0 -14 Td
+(0110:         if not stored_hash:) Tj
+0 -14 Td
+(0111:             return False) Tj
+0 -14 Td
+(0112:         return hmac.compare_digest\(stored_hash, password_hash\)) Tj
+0 -14 Td
+(0113: ) Tj
+0 -14 Td
+(0114:     def reject_master_hash\(self\):) Tj
+0 -14 Td
+(0115:         """Build a master key rejection payload.""") Tj
+0 -14 Td
+(0116:         return {) Tj
+0 -14 Td
+(0117:             "accepted": False,) Tj
+0 -14 Td
+(0118:             "message": "Master key mismatch",) Tj
+0 -14 Td
+(0119:             "behavioral_result": "MASTER_KEY_REJECTED",) Tj
+0 -14 Td
+(0120:             **self.get_status\(\),) Tj
+0 -14 Td
+(0121:         }) Tj
+0 -14 Td
+(0122: ) Tj
+0 -14 Td
+(0123:     def evaluate_sample\(self, sample\):) Tj
+0 -14 Td
+(0124:         """Evaluate an input keystroke sample against the profile.""") Tj
+0 -14 Td
+(0125:         return self._evaluate_sample\(sample\)) Tj
+0 -14 Td
+(0126: ) Tj
+0 -14 Td
+(0127:     def accept_recovery_override\(self, sample\):) Tj
+0 -14 Td
+(0128:         """Accept a visual-recovery override and fold the sample back into training.""") Tj
+0 -14 Td
+(0129:         key_profile = self.profile["keystroke_profile"]) Tj
+0 -14 Td
+(0130:         summary = self._summarize_sample\(sample\)) Tj
+0 -14 Td
+(0131:         if summary:) Tj
+0 -14 Td
+(0132:             samples = key_profile.get\("samples", []\)) Tj
+0 -14 Td
+(0133:             samples.append\(summary\)) Tj
+0 -14 Td
+(0134:             key_profile["samples"] = samples[-self.MAX_SAMPLES :]) Tj
+0 -14 Td
+(0135:             key_profile["sample_count"] = len\(key_profile["samples"]\)) Tj
+0 -14 Td
+(0136: ) Tj
+0 -14 Td
+(0137:         key_profile["last_result"] = "RECOVERY_OVERRIDE") Tj
+0 -14 Td
+(0138:         key_profile["last_score"] = None) Tj
+0 -14 Td
+(0139:         self._save_profile\(\)) Tj
+0 -14 Td
+(0140:         return {) Tj
+0 -14 Td
+(0141:             "accepted": True,) Tj
+0 -14 Td
+(0142:             "message": "Visual recovery override accepted",) Tj
+0 -14 Td
+(0143:             "behavioral_result": "RECOVERY_OVERRIDE",) Tj
+0 -14 Td
+(0144:             **self.get_status\(\),) Tj
+0 -14 Td
+(0145:         }) Tj
+0 -14 Td
+(0146: ) Tj
+0 -14 Td
+(0147:     def update_policy\(self, minimum_training_samples=None, threshold=None\):) Tj
+0 -14 Td
+(0148:         """Update Rhythm Lock training controls.""") Tj
+0 -14 Td
+(0149:         key_profile = self.profile["keystroke_profile"]) Tj
+0 -14 Td
+(0150:         if minimum_training_samples is not None:) Tj
+0 -14 Td
+(0151:             key_profile["minimum_training_samples"] = max\() Tj
+0 -14 Td
+(0152:                 3, min\(int\(minimum_training_samples\), 15\)) Tj
+0 -14 Td
+(0153:             \)) Tj
+ET
+endstream
+endobj
+16 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R >> >> /Contents 15 0 R >>
+endobj
+17 0 obj
+<< /Length 3336 >>
+stream
+BT
+/F1 8 Tf
+36 794 Td
+(0154:         if threshold is not None:) Tj
+0 -14 Td
+(0155:             key_profile["threshold"] = round\(max\(1.0, min\(float\(threshold\), 8.0\)\), 2\)) Tj
+0 -14 Td
+(0156:         self._save_profile\(\)) Tj
+0 -14 Td
+(0157:         return self.get_status\(\)) Tj
+0 -14 Td
+(0158: ) Tj
+0 -14 Td
+(0159:     def rotate_identity\(self, current_hash, new_hash, reset_samples=True\):) Tj
+0 -14 Td
+(0160:         """Change the enrolled master identity.""") Tj
+0 -14 Td
+(0161:         if not self.master_hash_matches\(current_hash\):) Tj
+0 -14 Td
+(0162:             return False, self.reject_master_hash\(\)) Tj
+0 -14 Td
+(0163: ) Tj
+0 -14 Td
+(0164:         self.profile["master_hash"] = new_hash) Tj
+0 -14 Td
+(0165:         if reset_samples:) Tj
+0 -14 Td
+(0166:             key_profile = self.profile["keystroke_profile"]) Tj
+0 -14 Td
+(0167:             key_profile["samples"] = []) Tj
+0 -14 Td
+(0168:             key_profile["sample_count"] = 0) Tj
+0 -14 Td
+(0169:             key_profile["last_score"] = None) Tj
+0 -14 Td
+(0170:             key_profile["last_result"] = "RESET_FOR_NEW_MASTER_KEY") Tj
+0 -14 Td
+(0171:         self._save_profile\(\)) Tj
+0 -14 Td
+(0172:         return True, {) Tj
+0 -14 Td
+(0173:             "accepted": True,) Tj
+0 -14 Td
+(0174:             "message": "Master key rotated. Rhythm Lock retraining required.",) Tj
+0 -14 Td
+(0175:             "behavioral_result": self.profile["keystroke_profile"]["last_result"],) Tj
+0 -14 Td
+(0176:             **self.get_status\(\),) Tj
+0 -14 Td
+(0177:         }) Tj
+0 -14 Td
+(0178: ) Tj
+0 -14 Td
+(0179:     def _summarize_sample\(self, sample\):) Tj
+0 -14 Td
+(0180:         if not sample or not isinstance\(sample, dict\):) Tj
+0 -14 Td
+(0181:             return None) Tj
+0 -14 Td
+(0182: ) Tj
+0 -14 Td
+(0183:         dwell = [float\(value\) for value in sample.get\("dwell_times", []\) if value is not N) Tj
+0 -14 Td
+(one]) Tj
+0 -14 Td
+(0184:         flight = [float\(value\) for value in sample.get\("flight_times", []\) if value is not) Tj
+0 -14 Td
+( None]) Tj
+0 -14 Td
+(0185:         total_duration = float\(sample.get\("total_duration", 0\) or 0\)) Tj
+0 -14 Td
+(0186:         key_count = int\(sample.get\("key_count", 0\) or 0\)) Tj
+0 -14 Td
+(0187:         correction_count = int\(sample.get\("correction_count", 0\) or 0\)) Tj
+0 -14 Td
+(0188: ) Tj
+0 -14 Td
+(0189:         if key_count <= 1 or total_duration <= 0:) Tj
+0 -14 Td
+(0190:             return None) Tj
+0 -14 Td
+(0191: ) Tj
+0 -14 Td
+(0192:         return {) Tj
+0 -14 Td
+(0193:             "dwell_mean": self._mean\(dwell\),) Tj
+0 -14 Td
+(0194:             "dwell_std": self._std\(dwell\),) Tj
+0 -14 Td
+(0195:             "flight_mean": self._mean\(flight\),) Tj
+0 -14 Td
+(0196:             "flight_std": self._std\(flight\),) Tj
+0 -14 Td
+(0197:             "total_duration": total_duration,) Tj
+0 -14 Td
+(0198:             "key_count": key_count,) Tj
+0 -14 Td
+(0199:             "correction_ratio": correction_count / max\(key_count, 1\),) Tj
+0 -14 Td
+(0200:             "captured_at": datetime.utcnow\(\).isoformat\(timespec="seconds"\),) Tj
+0 -14 Td
+(0201:         }) Tj
+0 -14 Td
+(0202: ) Tj
+0 -14 Td
+(0203:     def _record_training_sample\(self, sample, result_label\):) Tj
+0 -14 Td
+(0204:         summary = self._summarize_sample\(sample\)) Tj
+0 -14 Td
+(0205:         if summary:) Tj
+ET
+endstream
+endobj
+18 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R >> >> /Contents 17 0 R >>
+endobj
+19 0 obj
+<< /Length 3218 >>
+stream
+BT
+/F1 8 Tf
+36 794 Td
+(0206:             samples = self.profile["keystroke_profile"]["samples"]) Tj
+0 -14 Td
+(0207:             samples.append\(summary\)) Tj
+0 -14 Td
+(0208:             self.profile["keystroke_profile"]["samples"] = samples[-self.MAX_SAMPLES :]) Tj
+0 -14 Td
+(0209:             self.profile["keystroke_profile"]["sample_count"] = len\() Tj
+0 -14 Td
+(0210:                 self.profile["keystroke_profile"]["samples"]) Tj
+0 -14 Td
+(0211:             \)) Tj
+0 -14 Td
+(0212: ) Tj
+0 -14 Td
+(0213:         self.profile["keystroke_profile"]["last_result"] = result_label) Tj
+0 -14 Td
+(0214:         return {) Tj
+0 -14 Td
+(0215:             "accepted": True,) Tj
+0 -14 Td
+(0216:             "message": "Master key enrolled") Tj
+0 -14 Td
+(0217:             if result_label == "ENROLLED") Tj
+0 -14 Td
+(0218:             else "Behavioral profile training updated",) Tj
+0 -14 Td
+(0219:             "behavioral_result": result_label,) Tj
+0 -14 Td
+(0220:             **self.get_status\(\),) Tj
+0 -14 Td
+(0221:         }) Tj
+0 -14 Td
+(0222: ) Tj
+0 -14 Td
+(0223:     def _evaluate_sample\(self, sample\):) Tj
+0 -14 Td
+(0224:         key_profile = self.profile["keystroke_profile"]) Tj
+0 -14 Td
+(0225:         sample_count = key_profile.get\("sample_count", 0\)) Tj
+0 -14 Td
+(0226: ) Tj
+0 -14 Td
+(0227:         if sample_count < key_profile.get\() Tj
+0 -14 Td
+(0228:             "minimum_training_samples", self.MINIMUM_TRAINING_SAMPLES) Tj
+0 -14 Td
+(0229:         \):) Tj
+0 -14 Td
+(0230:             result = self._record_training_sample\(sample, "TRAINING"\)) Tj
+0 -14 Td
+(0231:             self._save_profile\(\)) Tj
+0 -14 Td
+(0232:             result["message"] = \() Tj
+0 -14 Td
+(0233:                 f"Rhythm Lock training {result['sample_count']}/") Tj
+0 -14 Td
+(0234:                 f"{result['minimum_training_samples']}") Tj
+0 -14 Td
+(0235:             \)) Tj
+0 -14 Td
+(0236:             return result) Tj
+0 -14 Td
+(0237: ) Tj
+0 -14 Td
+(0238:         summary = self._summarize_sample\(sample\)) Tj
+0 -14 Td
+(0239:         if not summary:) Tj
+0 -14 Td
+(0240:             return {) Tj
+0 -14 Td
+(0241:                 "accepted": False,) Tj
+0 -14 Td
+(0242:                 "message": "No keystroke sample captured",) Tj
+0 -14 Td
+(0243:                 "behavioral_result": "NO_SAMPLE",) Tj
+0 -14 Td
+(0244:                 **self.get_status\(\),) Tj
+0 -14 Td
+(0245:             }) Tj
+0 -14 Td
+(0246: ) Tj
+0 -14 Td
+(0247:         score = self._score_sample\(summary\)) Tj
+0 -14 Td
+(0248:         accepted = score <= key_profile.get\("threshold", self.THRESHOLD\)) Tj
+0 -14 Td
+(0249:         key_profile["last_score"] = round\(score, 3\)) Tj
+0 -14 Td
+(0250:         key_profile["last_result"] = "VERIFIED" if accepted else "REJECTED") Tj
+0 -14 Td
+(0251: ) Tj
+0 -14 Td
+(0252:         if accepted:) Tj
+0 -14 Td
+(0253:             samples = key_profile["samples"]) Tj
+0 -14 Td
+(0254:             samples.append\(summary\)) Tj
+0 -14 Td
+(0255:             key_profile["samples"] = samples[-self.MAX_SAMPLES :]) Tj
+0 -14 Td
+(0256:             key_profile["sample_count"] = len\(key_profile["samples"]\)) Tj
+0 -14 Td
+(0257: ) Tj
+0 -14 Td
+(0258:         self._save_profile\(\)) Tj
+0 -14 Td
+(0259:         return {) Tj
+ET
+endstream
+endobj
+20 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R >> >> /Contents 19 0 R >>
+endobj
+21 0 obj
+<< /Length 2811 >>
+stream
+BT
+/F1 8 Tf
+36 794 Td
+(0260:             "accepted": accepted,) Tj
+0 -14 Td
+(0261:             "message": "Rhythm Lock verified") Tj
+0 -14 Td
+(0262:             if accepted) Tj
+0 -14 Td
+(0263:             else "Behavioral mismatch detected",) Tj
+0 -14 Td
+(0264:             "behavioral_result": key_profile["last_result"],) Tj
+0 -14 Td
+(0265:             **self.get_status\(\),) Tj
+0 -14 Td
+(0266:         }) Tj
+0 -14 Td
+(0267: ) Tj
+0 -14 Td
+(0268:     def _score_sample\(self, summary\):) Tj
+0 -14 Td
+(0269:         key_profile = self.profile["keystroke_profile"]) Tj
+0 -14 Td
+(0270:         samples = key_profile.get\("samples", []\)) Tj
+0 -14 Td
+(0271:         if not samples:) Tj
+0 -14 Td
+(0272:             return 0.0) Tj
+0 -14 Td
+(0273: ) Tj
+0 -14 Td
+(0274:         score_total = 0.0) Tj
+0 -14 Td
+(0275:         for metric in self.METRIC_KEYS:) Tj
+0 -14 Td
+(0276:             baseline = [entry.get\(metric, 0.0\) for entry in samples]) Tj
+0 -14 Td
+(0277:             mean = self._mean\(baseline\)) Tj
+0 -14 Td
+(0278:             std = max\(self._std\(baseline\), mean * 0.12, 8.0 if "duration" in metric else 2) Tj
+0 -14 Td
+(.5\)) Tj
+0 -14 Td
+(0279:             score_total += abs\(summary.get\(metric, 0.0\) - mean\) / std) Tj
+0 -14 Td
+(0280: ) Tj
+0 -14 Td
+(0281:         expected_keys = self._mean\([entry.get\("key_count", 0\) for entry in samples]\)) Tj
+0 -14 Td
+(0282:         key_penalty = abs\(summary.get\("key_count", 0\) - expected_keys\) / max\(expected_keys) Tj
+0 -14 Td
+(, 1.0\)) Tj
+0 -14 Td
+(0283:         return \(score_total / len\(self.METRIC_KEYS\)\) + key_penalty) Tj
+0 -14 Td
+(0284: ) Tj
+0 -14 Td
+(0285:     @staticmethod) Tj
+0 -14 Td
+(0286:     def _mean\(values\):) Tj
+0 -14 Td
+(0287:         if not values:) Tj
+0 -14 Td
+(0288:             return 0.0) Tj
+0 -14 Td
+(0289:         return sum\(values\) / len\(values\)) Tj
+0 -14 Td
+(0290: ) Tj
+0 -14 Td
+(0291:     @staticmethod) Tj
+0 -14 Td
+(0292:     def _std\(values\):) Tj
+0 -14 Td
+(0293:         if len\(values\) < 2:) Tj
+0 -14 Td
+(0294:             return 0.0) Tj
+0 -14 Td
+(0295:         mean = sum\(values\) / len\(values\)) Tj
+0 -14 Td
+(0296:         variance = sum\(\(value - mean\) ** 2 for value in values\) / len\(values\)) Tj
+0 -14 Td
+(0297:         return math.sqrt\(variance\)) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(#==============================================) Tj
+0 -14 Td
+(# ==== FILE: engine/auth/visual_recovery.py ====) Tj
+0 -14 Td
+(#==============================================) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+(0001: """Visual recovery fallback using face and hand-signature captures.""") Tj
+0 -14 Td
+(0002: import base64) Tj
+0 -14 Td
+(0003: import json) Tj
+0 -14 Td
+(0004: import os) Tj
+0 -14 Td
+(0005: ) Tj
+0 -14 Td
+(0006: import numpy as np) Tj
+0 -14 Td
+(0007: try:) Tj
+0 -14 Td
+(0008:     import cv2) Tj
+ET
+endstream
+endobj
+22 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R >> >> /Contents 21 0 R >>
+endobj
+23 0 obj
+<< /Length 2171 >>
+stream
+BT
+/F1 8 Tf
+36 794 Td
+(2384:     from { transform: translate3d\(0, 0, 0\) scale\(1\); }) Tj
+0 -14 Td
+(2385:     to { transform: translate3d\(28px, -18px, 0\) scale\(1.08\); }) Tj
+0 -14 Td
+(2386: }) Tj
+0 -14 Td
+(2387: ) Tj
+0 -14 Td
+(2388: @keyframes rise-in {) Tj
+0 -14 Td
+(2389:     from { opacity: 0; transform: translateY\(12px\) scale\(0.99\); }) Tj
+0 -14 Td
+(2390:     to { opacity: 1; transform: translateY\(0\) scale\(1\); }) Tj
+0 -14 Td
+(2391: }) Tj
+0 -14 Td
+(2392: ) Tj
+0 -14 Td
+(2393: @keyframes pulse-pixel {) Tj
+0 -14 Td
+(2394:     0%, 100% { opacity: 0.3; transform: scale\(1\); }) Tj
+0 -14 Td
+(2395:     50% { opacity: 1; transform: scale\(1.4\); }) Tj
+0 -14 Td
+(2396: }) Tj
+0 -14 Td
+(2397: ) Tj
+0 -14 Td
+(2398: @media \(max-width: 1180px\) {) Tj
+0 -14 Td
+(2399:     .dashboard-grid {) Tj
+0 -14 Td
+(2400:         grid-template-columns: repeat\(2, minmax\(0, 1fr\)\);) Tj
+0 -14 Td
+(2401:     }) Tj
+0 -14 Td
+(2402: ) Tj
+0 -14 Td
+(2403:     .app-body {) Tj
+0 -14 Td
+(2404:         flex-direction: column;) Tj
+0 -14 Td
+(2405:     }) Tj
+0 -14 Td
+(2406: ) Tj
+0 -14 Td
+(2407:     .sidebar {) Tj
+0 -14 Td
+(2408:         width: 100%;) Tj
+0 -14 Td
+(2409:     }) Tj
+0 -14 Td
+(2410: }) Tj
+0 -14 Td
+(2411: ) Tj
+0 -14 Td
+(2412: @media \(max-width: 820px\) {) Tj
+0 -14 Td
+(2413:     .dashboard-grid,) Tj
+0 -14 Td
+(2414:     .settings-grid {) Tj
+0 -14 Td
+(2415:         grid-template-columns: 1fr;) Tj
+0 -14 Td
+(2416:     }) Tj
+0 -14 Td
+(2417: ) Tj
+0 -14 Td
+(2418:     .app-header {) Tj
+0 -14 Td
+(2419:         height: auto;) Tj
+0 -14 Td
+(2420:         gap: 14px;) Tj
+0 -14 Td
+(2421:         flex-direction: column;) Tj
+0 -14 Td
+(2422:         align-items: stretch;) Tj
+0 -14 Td
+(2423:     }) Tj
+0 -14 Td
+(2424: ) Tj
+0 -14 Td
+(2425:     .vault-item {) Tj
+0 -14 Td
+(2426:         grid-template-columns: 1fr;) Tj
+0 -14 Td
+(2427:     }) Tj
+0 -14 Td
+(2428: ) Tj
+0 -14 Td
+(2429:     .metric-value {) Tj
+0 -14 Td
+(2430:         font-size: 1.65rem;) Tj
+0 -14 Td
+(2431:     }) Tj
+0 -14 Td
+(2432: }) Tj
+0 -14 Td
+(2433: .status-message.info {) Tj
+0 -14 Td
+(2434:     color: var\(--primary-light\);) Tj
+0 -14 Td
+(2435: }) Tj
+0 -14 Td
+(2436: ) Tj
+0 -14 Td
+(2437: .activity-copy {) Tj
+ET
+endstream
+endobj
+24 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R >> >> /Contents 23 0 R >>
+endobj
+25 0 obj
+<< /Length 2019 >>
+stream
+BT
+/F1 8 Tf
+36 794 Td
+(2438:     color: var\(--text-primary\);) Tj
+0 -14 Td
+(2439:     font-weight: 500;) Tj
+0 -14 Td
+(2440: }) Tj
+0 -14 Td
+(2441: ) Tj
+0 -14 Td
+(2442: .btn-unlock {) Tj
+0 -14 Td
+(2443:     background: rgba\(114, 226, 176, 0.12\);) Tj
+0 -14 Td
+(2444:     color: #d7ffee;) Tj
+0 -14 Td
+(2445: }) Tj
+0 -14 Td
+(2446: ) Tj
+0 -14 Td
+(2447: .btn-delete {) Tj
+0 -14 Td
+(2448:     background: rgba\(255, 110, 110, 0.12\);) Tj
+0 -14 Td
+(2449:     color: #ffd1d1;) Tj
+0 -14 Td
+(2450: }) Tj
+0 -14 Td
+(2451: ) Tj
+0 -14 Td
+(2452: .btn-delete:hover {) Tj
+0 -14 Td
+(2453:     border-color: rgba\(255, 110, 110, 0.28\);) Tj
+0 -14 Td
+(2454: }) Tj
+0 -14 Td
+(2455: ) Tj
+0 -14 Td
+(2456: .ambient-scanline {) Tj
+0 -14 Td
+(2457:     position: absolute;) Tj
+0 -14 Td
+(2458:     inset: 0;) Tj
+0 -14 Td
+(2459:     background: linear-gradient\() Tj
+0 -14 Td
+(2460:         180deg,) Tj
+0 -14 Td
+(2461:         rgba\(255, 255, 255, 0\) 0%,) Tj
+0 -14 Td
+(2462:         rgba\(124, 255, 214, 0.035\) 48%,) Tj
+0 -14 Td
+(2463:         rgba\(255, 255, 255, 0\) 100%) Tj
+0 -14 Td
+(2464:     \);) Tj
+0 -14 Td
+(2465:     background-size: 100% 6px;) Tj
+0 -14 Td
+(2466:     mix-blend-mode: screen;) Tj
+0 -14 Td
+(2467:     opacity: 0.3;) Tj
+0 -14 Td
+(2468:     pointer-events: none;) Tj
+0 -14 Td
+(2469: }) Tj
+0 -14 Td
+(2470: ) Tj
+0 -14 Td
+(2471: .ops-grid {) Tj
+0 -14 Td
+(2472:     align-items: stretch;) Tj
+0 -14 Td
+(2473: }) Tj
+0 -14 Td
+(2474: ) Tj
+0 -14 Td
+(2475: .settings-grid.ops-grid {) Tj
+0 -14 Td
+(2476:     display: grid;) Tj
+0 -14 Td
+(2477:     grid-template-columns: repeat\(2, minmax\(0, 1fr\)\);) Tj
+0 -14 Td
+(2478:     gap: 18px;) Tj
+0 -14 Td
+(2479:     align-items: stretch;) Tj
+0 -14 Td
+(2480: }) Tj
+0 -14 Td
+(2481: ) Tj
+0 -14 Td
+(2482: .ops-metrics {) Tj
+0 -14 Td
+(2483:     margin-bottom: 20px;) Tj
+0 -14 Td
+(2484: }) Tj
+0 -14 Td
+(2485: ) Tj
+0 -14 Td
+(2486: .ops-list {) Tj
+0 -14 Td
+(2487:     display: grid;) Tj
+0 -14 Td
+(2488:     gap: 12px;) Tj
+0 -14 Td
+(2489: }) Tj
+0 -14 Td
+(2490: ) Tj
+0 -14 Td
+(2491: .ops-item {) Tj
+ET
+endstream
+endobj
+26 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R >> >> /Contents 25 0 R >>
+endobj
+27 0 obj
+<< /Length 2278 >>
+stream
+BT
+/F1 8 Tf
+36 794 Td
+(2492:     border: 1px solid rgba\(121, 242, 214, 0.1\);) Tj
+0 -14 Td
+(2493:     background: linear-gradient\(180deg, rgba\(8, 15, 29, 0.96\), rgba\(6, 11, 22, 0.9\)\);) Tj
+0 -14 Td
+(2494:     border-radius: 16px;) Tj
+0 -14 Td
+(2495:     padding: 14px 16px;) Tj
+0 -14 Td
+(2496:     box-shadow: inset 0 1px 0 rgba\(255, 255, 255, 0.02\);) Tj
+0 -14 Td
+(2497: }) Tj
+0 -14 Td
+(2498: ) Tj
+0 -14 Td
+(2499: .ops-item-head {) Tj
+0 -14 Td
+(2500:     display: flex;) Tj
+0 -14 Td
+(2501:     align-items: center;) Tj
+0 -14 Td
+(2502:     justify-content: space-between;) Tj
+0 -14 Td
+(2503:     gap: 10px;) Tj
+0 -14 Td
+(2504:     margin-bottom: 8px;) Tj
+0 -14 Td
+(2505: }) Tj
+0 -14 Td
+(2506: ) Tj
+0 -14 Td
+(2507: .ops-item-meta {) Tj
+0 -14 Td
+(2508:     color: var\(--text-primary\);) Tj
+0 -14 Td
+(2509:     font-size: 0.92rem;) Tj
+0 -14 Td
+(2510:     line-height: 1.5;) Tj
+0 -14 Td
+(2511: }) Tj
+0 -14 Td
+(2512: ) Tj
+0 -14 Td
+(2513: .ops-item-submeta,) Tj
+0 -14 Td
+(2514: .ops-item-time {) Tj
+0 -14 Td
+(2515:     color: var\(--text-secondary\);) Tj
+0 -14 Td
+(2516:     font-size: 0.78rem;) Tj
+0 -14 Td
+(2517:     letter-spacing: 0.04em;) Tj
+0 -14 Td
+(2518:     text-transform: uppercase;) Tj
+0 -14 Td
+(2519: }) Tj
+0 -14 Td
+(2520: ) Tj
+0 -14 Td
+(2521: .ops-item-submeta {) Tj
+0 -14 Td
+(2522:     margin-top: 8px;) Tj
+0 -14 Td
+(2523: }) Tj
+0 -14 Td
+(2524: ) Tj
+0 -14 Td
+(2525: .rhythm-lock-panel {) Tj
+0 -14 Td
+(2526:     margin-top: 16px;) Tj
+0 -14 Td
+(2527:     border: 1px solid rgba\(121, 242, 214, 0.14\);) Tj
+0 -14 Td
+(2528:     background: rgba\(7, 14, 26, 0.72\);) Tj
+0 -14 Td
+(2529: }) Tj
+0 -14 Td
+(2530: ) Tj
+0 -14 Td
+(2531: .status-message.success {) Tj
+0 -14 Td
+(2532:     color: #bef5d6;) Tj
+0 -14 Td
+(2533:     border-color: rgba\(114, 226, 176, 0.26\);) Tj
+0 -14 Td
+(2534:     background: rgba\(114, 226, 176, 0.08\);) Tj
+0 -14 Td
+(2535: }) Tj
+0 -14 Td
+(2536: ) Tj
+0 -14 Td
+(2537: .status-message.error {) Tj
+0 -14 Td
+(2538:     color: #ffc6c6;) Tj
+0 -14 Td
+(2539:     border-color: rgba\(255, 110, 110, 0.24\);) Tj
+0 -14 Td
+(2540:     background: rgba\(255, 110, 110, 0.08\);) Tj
+0 -14 Td
+(2541: }) Tj
+0 -14 Td
+(2542: ) Tj
+0 -14 Td
+(2543: .toast-body {) Tj
+0 -14 Td
+(2544:     color: var\(--text-primary\);) Tj
+0 -14 Td
+(2545:     line-height: 1.45;) Tj
+ET
+endstream
+endobj
+28 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R >> >> /Contents 27 0 R >>
+endobj
+29 0 obj
+<< /Length 1962 >>
+stream
+BT
+/F1 8 Tf
+36 794 Td
+(2546: }) Tj
+0 -14 Td
+(2547: ) Tj
+0 -14 Td
+(2548: .operator-grid {) Tj
+0 -14 Td
+(2549:     display: grid;) Tj
+0 -14 Td
+(2550:     grid-template-columns: repeat\(2, minmax\(0, 1fr\)\);) Tj
+0 -14 Td
+(2551:     gap: 18px;) Tj
+0 -14 Td
+(2552:     align-items: stretch;) Tj
+0 -14 Td
+(2553: }) Tj
+0 -14 Td
+(2554: ) Tj
+0 -14 Td
+(2555: .operator-card {) Tj
+0 -14 Td
+(2556:     min-height: 100%;) Tj
+0 -14 Td
+(2557:     min-width: 0;) Tj
+0 -14 Td
+(2558:     position: relative;) Tj
+0 -14 Td
+(2559:     z-index: 1;) Tj
+0 -14 Td
+(2560: }) Tj
+0 -14 Td
+(2561: ) Tj
+0 -14 Td
+(2562: .operator-card-head {) Tj
+0 -14 Td
+(2563:     display: flex;) Tj
+0 -14 Td
+(2564:     align-items: center;) Tj
+0 -14 Td
+(2565:     justify-content: space-between;) Tj
+0 -14 Td
+(2566:     gap: 12px;) Tj
+0 -14 Td
+(2567:     flex-wrap: wrap;) Tj
+0 -14 Td
+(2568:     margin-bottom: 18px;) Tj
+0 -14 Td
+(2569: }) Tj
+0 -14 Td
+(2570: ) Tj
+0 -14 Td
+(2571: .operator-form-grid {) Tj
+0 -14 Td
+(2572:     display: grid;) Tj
+0 -14 Td
+(2573:     grid-template-columns: repeat\(2, minmax\(0, 1fr\)\);) Tj
+0 -14 Td
+(2574:     gap: 16px;) Tj
+0 -14 Td
+(2575: }) Tj
+0 -14 Td
+(2576: ) Tj
+0 -14 Td
+(2577: .operator-form-grid-wide {) Tj
+0 -14 Td
+(2578:     grid-column: 1 / -1;) Tj
+0 -14 Td
+(2579: }) Tj
+0 -14 Td
+(2580: ) Tj
+0 -14 Td
+(2581: .operator-card textarea,) Tj
+0 -14 Td
+(2582: .operator-card input,) Tj
+0 -14 Td
+(2583: .operator-card select {) Tj
+0 -14 Td
+(2584:     width: 100%;) Tj
+0 -14 Td
+(2585: }) Tj
+0 -14 Td
+(2586: ) Tj
+0 -14 Td
+(2587: .recovery-toolbar {) Tj
+0 -14 Td
+(2588:     flex-wrap: wrap;) Tj
+0 -14 Td
+(2589:     justify-content: flex-end;) Tj
+0 -14 Td
+(2590: }) Tj
+0 -14 Td
+(2591: ) Tj
+0 -14 Td
+(2592: .setting-toggle-list {) Tj
+0 -14 Td
+(2593:     display: grid;) Tj
+0 -14 Td
+(2594:     gap: 12px;) Tj
+0 -14 Td
+(2595: }) Tj
+0 -14 Td
+(2596: ) Tj
+0 -14 Td
+(2597: .setting-toggle {) Tj
+0 -14 Td
+(2598:     display: flex;) Tj
+0 -14 Td
+(2599:     align-items: center;) Tj
+ET
+endstream
+endobj
+30 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R >> >> /Contents 29 0 R >>
+endobj
+31 0 obj
+<< /Length 2182 >>
+stream
+BT
+/F1 8 Tf
+36 794 Td
+(2600:     justify-content: space-between;) Tj
+0 -14 Td
+(2601:     gap: 18px;) Tj
+0 -14 Td
+(2602:     padding: 14px 16px;) Tj
+0 -14 Td
+(2603:     border-radius: 16px;) Tj
+0 -14 Td
+(2604:     border: 1px solid rgba\(121, 242, 214, 0.1\);) Tj
+0 -14 Td
+(2605:     background: linear-gradient\(180deg, rgba\(8, 14, 28, 0.92\), rgba\(6, 11, 22, 0.86\)\);) Tj
+0 -14 Td
+(2606: }) Tj
+0 -14 Td
+(2607: ) Tj
+0 -14 Td
+(2608: .setting-toggle > div {) Tj
+0 -14 Td
+(2609:     display: grid;) Tj
+0 -14 Td
+(2610:     gap: 4px;) Tj
+0 -14 Td
+(2611:     min-width: 0;) Tj
+0 -14 Td
+(2612: }) Tj
+0 -14 Td
+(2613: ) Tj
+0 -14 Td
+(2614: .setting-toggle strong {) Tj
+0 -14 Td
+(2615:     color: var\(--text-primary\);) Tj
+0 -14 Td
+(2616:     font-size: 0.94rem;) Tj
+0 -14 Td
+(2617: }) Tj
+0 -14 Td
+(2618: ) Tj
+0 -14 Td
+(2619: .setting-toggle span {) Tj
+0 -14 Td
+(2620:     color: var\(--text-secondary\);) Tj
+0 -14 Td
+(2621:     font-size: 0.84rem;) Tj
+0 -14 Td
+(2622:     line-height: 1.45;) Tj
+0 -14 Td
+(2623: }) Tj
+0 -14 Td
+(2624: ) Tj
+0 -14 Td
+(2625: .setting-toggle input[type="checkbox"] {) Tj
+0 -14 Td
+(2626:     width: 22px;) Tj
+0 -14 Td
+(2627:     height: 22px;) Tj
+0 -14 Td
+(2628:     flex: 0 0 auto;) Tj
+0 -14 Td
+(2629:     accent-color: #79f2d6;) Tj
+0 -14 Td
+(2630: }) Tj
+0 -14 Td
+(2631: ) Tj
+0 -14 Td
+(2632: .operator-inline-toggle {) Tj
+0 -14 Td
+(2633:     margin-top: 4px;) Tj
+0 -14 Td
+(2634: }) Tj
+0 -14 Td
+(2635: ) Tj
+0 -14 Td
+(2636: .settings-toolbar {) Tj
+0 -14 Td
+(2637:     margin-top: 14px;) Tj
+0 -14 Td
+(2638:     justify-content: flex-start;) Tj
+0 -14 Td
+(2639: }) Tj
+0 -14 Td
+(2640: ) Tj
+0 -14 Td
+(2641: .operator-card textarea {) Tj
+0 -14 Td
+(2642:     min-height: 128px;) Tj
+0 -14 Td
+(2643:     resize: vertical;) Tj
+0 -14 Td
+(2644:     border-radius: 16px;) Tj
+0 -14 Td
+(2645:     border: 1px solid rgba\(121, 242, 214, 0.14\);) Tj
+0 -14 Td
+(2646:     background: rgba\(7, 13, 26, 0.88\);) Tj
+0 -14 Td
+(2647:     color: var\(--text-primary\);) Tj
+0 -14 Td
+(2648:     padding: 14px 16px;) Tj
+0 -14 Td
+(2649:     font: inherit;) Tj
+0 -14 Td
+(2650: }) Tj
+0 -14 Td
+(2651: ) Tj
+0 -14 Td
+(2652: .operator-brief-panel {) Tj
+0 -14 Td
+(2653:     margin-top: 22px;) Tj
+ET
+endstream
+endobj
+32 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R >> >> /Contents 31 0 R >>
+endobj
+33 0 obj
+<< /Length 2326 >>
+stream
+BT
+/F1 8 Tf
+36 794 Td
+(2654: }) Tj
+0 -14 Td
+(2655: ) Tj
+0 -14 Td
+(2656: .camera-modal {) Tj
+0 -14 Td
+(2657:     position: fixed;) Tj
+0 -14 Td
+(2658:     inset: 0;) Tj
+0 -14 Td
+(2659:     background: rgba\(2, 5, 12, 0.82\);) Tj
+0 -14 Td
+(2660:     backdrop-filter: blur\(14px\);) Tj
+0 -14 Td
+(2661:     display: grid;) Tj
+0 -14 Td
+(2662:     place-items: center;) Tj
+0 -14 Td
+(2663:     z-index: 14000;) Tj
+0 -14 Td
+(2664:     padding: 24px;) Tj
+0 -14 Td
+(2665: }) Tj
+0 -14 Td
+(2666: ) Tj
+0 -14 Td
+(2667: .camera-shell {) Tj
+0 -14 Td
+(2668:     width: min\(1080px, 100%\);) Tj
+0 -14 Td
+(2669:     max-height: calc\(100vh - 48px\);) Tj
+0 -14 Td
+(2670:     overflow: auto;) Tj
+0 -14 Td
+(2671:     overflow-x: hidden;) Tj
+0 -14 Td
+(2672:     border-radius: 24px;) Tj
+0 -14 Td
+(2673:     border: 1px solid rgba\(121, 242, 214, 0.16\);) Tj
+0 -14 Td
+(2674:     background: linear-gradient\(180deg, rgba\(4, 9, 18, 0.98\), rgba\(7, 12, 24, 0.96\)\);) Tj
+0 -14 Td
+(2675:     box-shadow: 0 30px 80px rgba\(0, 0, 0, 0.45\);) Tj
+0 -14 Td
+(2676:     padding: 24px 24px 30px;) Tj
+0 -14 Td
+(2677:     position: relative;) Tj
+0 -14 Td
+(2678: }) Tj
+0 -14 Td
+(2679: ) Tj
+0 -14 Td
+(2680: .camera-enrollment-steps {) Tj
+0 -14 Td
+(2681:     display: grid;) Tj
+0 -14 Td
+(2682:     grid-template-columns: repeat\(3, minmax\(0, 1fr\)\);) Tj
+0 -14 Td
+(2683:     gap: 12px;) Tj
+0 -14 Td
+(2684:     margin: 18px 0 10px;) Tj
+0 -14 Td
+(2685: }) Tj
+0 -14 Td
+(2686: ) Tj
+0 -14 Td
+(2687: .camera-step {) Tj
+0 -14 Td
+(2688:     display: flex;) Tj
+0 -14 Td
+(2689:     align-items: flex-start;) Tj
+0 -14 Td
+(2690:     gap: 12px;) Tj
+0 -14 Td
+(2691:     padding: 14px;) Tj
+0 -14 Td
+(2692:     border-radius: 16px;) Tj
+0 -14 Td
+(2693:     border: 1px solid rgba\(121, 242, 214, 0.1\);) Tj
+0 -14 Td
+(2694:     background: rgba\(7, 12, 24, 0.72\);) Tj
+0 -14 Td
+(2695: }) Tj
+0 -14 Td
+(2696: ) Tj
+0 -14 Td
+(2697: .camera-step.is-complete {) Tj
+0 -14 Td
+(2698:     border-color: rgba\(114, 226, 176, 0.24\);) Tj
+0 -14 Td
+(2699:     background: rgba\(114, 226, 176, 0.08\);) Tj
+0 -14 Td
+(2700: }) Tj
+0 -14 Td
+(2701: ) Tj
+0 -14 Td
+(2702: .camera-step-index {) Tj
+0 -14 Td
+(2703:     width: 28px;) Tj
+0 -14 Td
+(2704:     height: 28px;) Tj
+0 -14 Td
+(2705:     display: grid;) Tj
+0 -14 Td
+(2706:     place-items: center;) Tj
+0 -14 Td
+(2707:     border-radius: 999px;) Tj
+ET
+endstream
+endobj
+34 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R >> >> /Contents 33 0 R >>
+endobj
+35 0 obj
+<< /Length 2215 >>
+stream
+BT
+/F1 8 Tf
+36 794 Td
+(2708:     border: 1px solid rgba\(121, 242, 214, 0.16\);) Tj
+0 -14 Td
+(2709:     color: var\(--primary-light\);) Tj
+0 -14 Td
+(2710:     font-size: 0.8rem;) Tj
+0 -14 Td
+(2711:     font-weight: 700;) Tj
+0 -14 Td
+(2712: }) Tj
+0 -14 Td
+(2713: ) Tj
+0 -14 Td
+(2714: .camera-grid {) Tj
+0 -14 Td
+(2715:     display: grid;) Tj
+0 -14 Td
+(2716:     grid-template-columns: 1.3fr 1fr;) Tj
+0 -14 Td
+(2717:     gap: 18px;) Tj
+0 -14 Td
+(2718:     margin: 18px 0;) Tj
+0 -14 Td
+(2719:     align-items: start;) Tj
+0 -14 Td
+(2720: }) Tj
+0 -14 Td
+(2721: ) Tj
+0 -14 Td
+(2722: .camera-stage {) Tj
+0 -14 Td
+(2723:     border: 1px solid rgba\(121, 242, 214, 0.12\);) Tj
+0 -14 Td
+(2724:     border-radius: 18px;) Tj
+0 -14 Td
+(2725:     background: rgba\(6, 11, 21, 0.88\);) Tj
+0 -14 Td
+(2726:     padding: 16px;) Tj
+0 -14 Td
+(2727: }) Tj
+0 -14 Td
+(2728: ) Tj
+0 -14 Td
+(2729: .camera-stage video,) Tj
+0 -14 Td
+(2730: .camera-stage canvas {) Tj
+0 -14 Td
+(2731:     width: 100%;) Tj
+0 -14 Td
+(2732:     border-radius: 16px;) Tj
+0 -14 Td
+(2733:     background: #050816;) Tj
+0 -14 Td
+(2734:     border: 1px solid rgba\(121, 242, 214, 0.12\);) Tj
+0 -14 Td
+(2735: }) Tj
+0 -14 Td
+(2736: ) Tj
+0 -14 Td
+(2737: .camera-capture-box + .camera-capture-box {) Tj
+0 -14 Td
+(2738:     margin-top: 14px;) Tj
+0 -14 Td
+(2739: }) Tj
+0 -14 Td
+(2740: ) Tj
+0 -14 Td
+(2741: .camera-controls {) Tj
+0 -14 Td
+(2742:     display: flex;) Tj
+0 -14 Td
+(2743:     gap: 10px;) Tj
+0 -14 Td
+(2744:     flex-wrap: wrap;) Tj
+0 -14 Td
+(2745:     margin-top: 14px;) Tj
+0 -14 Td
+(2746: }) Tj
+0 -14 Td
+(2747: ) Tj
+0 -14 Td
+(2748: .camera-action-bar {) Tj
+0 -14 Td
+(2749:     position: sticky;) Tj
+0 -14 Td
+(2750:     bottom: 0;) Tj
+0 -14 Td
+(2751:     display: flex;) Tj
+0 -14 Td
+(2752:     align-items: center;) Tj
+0 -14 Td
+(2753:     justify-content: space-between;) Tj
+0 -14 Td
+(2754:     gap: 14px;) Tj
+0 -14 Td
+(2755:     margin-top: 18px;) Tj
+0 -14 Td
+(2756:     padding: 18px 0 0;) Tj
+0 -14 Td
+(2757:     background: linear-gradient\(180deg, rgba\(4, 9, 18, 0\), rgba\(4, 9, 18, 0.98\) 24%\);) Tj
+0 -14 Td
+(2758:     border-top: 1px solid rgba\(121, 242, 214, 0.08\);) Tj
+0 -14 Td
+(2759:     z-index: 2;) Tj
+0 -14 Td
+(2760: }) Tj
+0 -14 Td
+(2761: ) Tj
+ET
+endstream
+endobj
+36 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R >> >> /Contents 35 0 R >>
+endobj
+37 0 obj
+<< /Length 2254 >>
+stream
+BT
+/F1 8 Tf
+36 794 Td
+(2762: .camera-action-bar .toolbar {) Tj
+0 -14 Td
+(2763:     justify-content: flex-end;) Tj
+0 -14 Td
+(2764: }) Tj
+0 -14 Td
+(2765: ) Tj
+0 -14 Td
+(2766: #btn-camera-submit[disabled] {) Tj
+0 -14 Td
+(2767:     opacity: 0.55;) Tj
+0 -14 Td
+(2768:     cursor: not-allowed;) Tj
+0 -14 Td
+(2769: }) Tj
+0 -14 Td
+(2770: ) Tj
+0 -14 Td
+(2771: .camera-processing {) Tj
+0 -14 Td
+(2772:     margin-top: 16px;) Tj
+0 -14 Td
+(2773:     padding: 16px 18px 18px;) Tj
+0 -14 Td
+(2774:     border-radius: 18px;) Tj
+0 -14 Td
+(2775:     border: 1px solid rgba\(121, 242, 214, 0.12\);) Tj
+0 -14 Td
+(2776:     background: linear-gradient\(180deg, rgba\(6, 12, 24, 0.9\), rgba\(8, 15, 29, 0.82\)\);) Tj
+0 -14 Td
+(2777: }) Tj
+0 -14 Td
+(2778: ) Tj
+0 -14 Td
+(2779: .camera-processing.hidden {) Tj
+0 -14 Td
+(2780:     display: none;) Tj
+0 -14 Td
+(2781: }) Tj
+0 -14 Td
+(2782: ) Tj
+0 -14 Td
+(2783: .camera-processing-head {) Tj
+0 -14 Td
+(2784:     display: flex;) Tj
+0 -14 Td
+(2785:     align-items: center;) Tj
+0 -14 Td
+(2786:     justify-content: space-between;) Tj
+0 -14 Td
+(2787:     gap: 12px;) Tj
+0 -14 Td
+(2788:     margin-bottom: 12px;) Tj
+0 -14 Td
+(2789: }) Tj
+0 -14 Td
+(2790: ) Tj
+0 -14 Td
+(2791: .camera-processing-head strong {) Tj
+0 -14 Td
+(2792:     color: var\(--text-primary\);) Tj
+0 -14 Td
+(2793:     letter-spacing: 0.08em;) Tj
+0 -14 Td
+(2794:     text-transform: uppercase;) Tj
+0 -14 Td
+(2795:     font-size: 0.8rem;) Tj
+0 -14 Td
+(2796: }) Tj
+0 -14 Td
+(2797: ) Tj
+0 -14 Td
+(2798: .camera-processing-head span {) Tj
+0 -14 Td
+(2799:     color: var\(--primary-light\);) Tj
+0 -14 Td
+(2800:     font-family: "Consolas", "Courier New", monospace;) Tj
+0 -14 Td
+(2801:     font-weight: 700;) Tj
+0 -14 Td
+(2802: }) Tj
+0 -14 Td
+(2803: ) Tj
+0 -14 Td
+(2804: .camera-processing-track {) Tj
+0 -14 Td
+(2805:     height: 10px;) Tj
+0 -14 Td
+(2806:     border-radius: 999px;) Tj
+0 -14 Td
+(2807:     background: rgba\(121, 242, 214, 0.08\);) Tj
+0 -14 Td
+(2808:     overflow: hidden;) Tj
+0 -14 Td
+(2809:     border: 1px solid rgba\(121, 242, 214, 0.08\);) Tj
+0 -14 Td
+(2810: }) Tj
+0 -14 Td
+(2811: ) Tj
+0 -14 Td
+(2812: .camera-processing-bar {) Tj
+0 -14 Td
+(2813:     width: 0;) Tj
+0 -14 Td
+(2814:     height: 100%;) Tj
+0 -14 Td
+(2815:     border-radius: inherit;) Tj
+ET
+endstream
+endobj
+38 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R >> >> /Contents 37 0 R >>
+endobj
+39 0 obj
+<< /Length 2351 >>
+stream
+BT
+/F1 8 Tf
+36 794 Td
+(2816:     background: linear-gradient\(90deg, rgba\(102, 222, 183, 0.6\), rgba\(123, 242, 214, 0.95\)) Tj
+0 -14 Td
+(, rgba\(102, 222, 183, 0.6\)\);) Tj
+0 -14 Td
+(2817:     box-shadow: 0 0 18px rgba\(121, 242, 214, 0.28\);) Tj
+0 -14 Td
+(2818:     transition: width 180ms ease;) Tj
+0 -14 Td
+(2819: }) Tj
+0 -14 Td
+(2820: ) Tj
+0 -14 Td
+(2821: .camera-processing-feed {) Tj
+0 -14 Td
+(2822:     display: grid;) Tj
+0 -14 Td
+(2823:     gap: 10px;) Tj
+0 -14 Td
+(2824:     margin-top: 14px;) Tj
+0 -14 Td
+(2825: }) Tj
+0 -14 Td
+(2826: ) Tj
+0 -14 Td
+(2827: .camera-processing-item {) Tj
+0 -14 Td
+(2828:     display: grid;) Tj
+0 -14 Td
+(2829:     gap: 3px;) Tj
+0 -14 Td
+(2830:     padding: 10px 12px;) Tj
+0 -14 Td
+(2831:     border-radius: 14px;) Tj
+0 -14 Td
+(2832:     border: 1px solid rgba\(121, 242, 214, 0.08\);) Tj
+0 -14 Td
+(2833:     background: rgba\(7, 13, 26, 0.64\);) Tj
+0 -14 Td
+(2834: }) Tj
+0 -14 Td
+(2835: ) Tj
+0 -14 Td
+(2836: .camera-processing-item strong {) Tj
+0 -14 Td
+(2837:     font-size: 0.8rem;) Tj
+0 -14 Td
+(2838:     letter-spacing: 0.06em;) Tj
+0 -14 Td
+(2839:     text-transform: uppercase;) Tj
+0 -14 Td
+(2840:     color: rgba\(215, 249, 243, 0.92\);) Tj
+0 -14 Td
+(2841: }) Tj
+0 -14 Td
+(2842: ) Tj
+0 -14 Td
+(2843: .camera-processing-item span {) Tj
+0 -14 Td
+(2844:     color: var\(--text-secondary\);) Tj
+0 -14 Td
+(2845:     font-size: 0.84rem;) Tj
+0 -14 Td
+(2846: }) Tj
+0 -14 Td
+(2847: ) Tj
+0 -14 Td
+(2848: .camera-processing-item.is-active {) Tj
+0 -14 Td
+(2849:     border-color: rgba\(121, 242, 214, 0.24\);) Tj
+0 -14 Td
+(2850:     box-shadow: inset 0 0 0 1px rgba\(121, 242, 214, 0.08\);) Tj
+0 -14 Td
+(2851: }) Tj
+0 -14 Td
+(2852: ) Tj
+0 -14 Td
+(2853: .camera-processing-item.is-active strong {) Tj
+0 -14 Td
+(2854:     color: var\(--primary-light\);) Tj
+0 -14 Td
+(2855: }) Tj
+0 -14 Td
+(2856: ) Tj
+0 -14 Td
+(2857: .camera-processing-item.is-complete {) Tj
+0 -14 Td
+(2858:     border-color: rgba\(114, 226, 176, 0.22\);) Tj
+0 -14 Td
+(2859:     background: rgba\(114, 226, 176, 0.08\);) Tj
+0 -14 Td
+(2860: }) Tj
+0 -14 Td
+(2861: ) Tj
+0 -14 Td
+(2862: .camera-processing-item.is-complete strong {) Tj
+0 -14 Td
+(2863:     color: #d7ffee;) Tj
+0 -14 Td
+(2864: }) Tj
+0 -14 Td
+(2865: ) Tj
+0 -14 Td
+(2866: @media \(max-width: 980px\) {) Tj
+0 -14 Td
+(2867:     .operator-form-grid,) Tj
+0 -14 Td
+(2868:     .camera-grid {) Tj
+ET
+endstream
+endobj
+40 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R >> >> /Contents 39 0 R >>
+endobj
+41 0 obj
+<< /Length 877 >>
+stream
+BT
+/F1 8 Tf
+36 794 Td
+(2869:         grid-template-columns: 1fr;) Tj
+0 -14 Td
+(2870:     }) Tj
+0 -14 Td
+(2871: ) Tj
+0 -14 Td
+(2872:     .settings-grid.ops-grid,) Tj
+0 -14 Td
+(2873:     .operator-grid {) Tj
+0 -14 Td
+(2874:         grid-template-columns: 1fr;) Tj
+0 -14 Td
+(2875:     }) Tj
+0 -14 Td
+(2876: ) Tj
+0 -14 Td
+(2877:     .camera-enrollment-steps {) Tj
+0 -14 Td
+(2878:         grid-template-columns: 1fr;) Tj
+0 -14 Td
+(2879:     }) Tj
+0 -14 Td
+(2880: ) Tj
+0 -14 Td
+(2881:     .camera-action-bar {) Tj
+0 -14 Td
+(2882:         flex-direction: column;) Tj
+0 -14 Td
+(2883:         align-items: stretch;) Tj
+0 -14 Td
+(2884:     }) Tj
+0 -14 Td
+(2885: ) Tj
+0 -14 Td
+(2886:     .setting-toggle,) Tj
+0 -14 Td
+(2887:     .operator-card-head {) Tj
+0 -14 Td
+(2888:         align-items: flex-start;) Tj
+0 -14 Td
+(2889:     }) Tj
+0 -14 Td
+(2890: }) Tj
+0 -14 Td
+() Tj
+0 -14 Td
+() Tj
+ET
+endstream
+endobj
+42 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R >> >> /Contents 41 0 R >>
+endobj
+43 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+xref
+0 44
+0000000000 65535 f 
+0000000015 00000 n 
+0000000083 00000 n 
+0000000274 00000 n 
+0000003207 00000 n 
+0000003333 00000 n 
+0000007285 00000 n 
+0000007411 00000 n 
+0000011054 00000 n 
+0000011180 00000 n 
+0000014057 00000 n 
+0000014184 00000 n 
+0000016923 00000 n 
+0000017051 00000 n 
+0000020531 00000 n 
+0000020659 00000 n 
+0000024120 00000 n 
+0000024248 00000 n 
+0000027637 00000 n 
+0000027765 00000 n 
+0000031036 00000 n 
+0000031164 00000 n 
+0000034028 00000 n 
+0000034156 00000 n 
+0000036380 00000 n 
+0000036508 00000 n 
+0000038580 00000 n 
+0000038708 00000 n 
+0000041039 00000 n 
+0000041167 00000 n 
+0000043182 00000 n 
+0000043310 00000 n 
+0000045545 00000 n 
+0000045673 00000 n 
+0000048052 00000 n 
+0000048180 00000 n 
+0000050448 00000 n 
+0000050576 00000 n 
+0000052883 00000 n 
+0000053011 00000 n 
+0000055415 00000 n 
+0000055543 00000 n 
+0000056472 00000 n 
+0000056600 00000 n 
+trailer
+<< /Size 44 /Root 43 0 R >>
+startxref
+56650
+%%EOF

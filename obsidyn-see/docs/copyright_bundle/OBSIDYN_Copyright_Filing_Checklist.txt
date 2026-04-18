@@ -1,0 +1,60 @@
+OBSIDYN copyright filing checklist
+
+1. Confirm ownership
+- Confirm who owns the code: only you, co-authors, institute, employer, or a team.
+- Do not file as sole owner if any major code was jointly authored without agreement.
+- Do not include third-party code as your own authorship.
+
+2. Confirm the work category
+- Category: Literary/ Dramatic Work
+- Class: Computer Software
+- Title of work: OBSIDYN
+
+3. Confirm publication status
+- Decide whether the work is unpublished or published.
+- Use exact dates if already published or publicly distributed.
+
+4. Keep the source-code deposit ready
+- Use OBSIDYN_Source_Code_Deposit_First10_Last10.pdf for filing.
+- Keep OBSIDYN_Source_Code_Full.pdf for your own record.
+- Source deposit excludes dependencies, virtual environments, and generated files.
+
+5. Keep these support documents ready
+- OBSIDYN_Form_XIV_Draft.txt
+- OBSIDYN_Work_Description.txt
+- OBSIDYN_Statement_of_Originality.txt
+
+6. Check originality claims
+- Claim the source code, UI flow, structure, text, and integration workflow.
+- Do not claim ownership over AES, Argon2id, PBKDF2, OpenCV, Pillow, Electron, or other public tools/libraries.
+- Do not claim ownership over general ideas like steganography or behavioral authentication in the abstract.
+
+7. Review the form carefully
+- Title of work
+- Name, nationality, and address of author
+- Name, nationality, and address of applicant
+- Statement whether author and applicant are same or different
+- Whether the work is published or unpublished
+- Year and country of first publication, if applicable
+
+8. Keep evidence of authorship
+- Local project folder with timestamps
+- Development notes, screenshots, design notes, or commit history if available
+- Original working files and buildable code
+
+9. Exclude risky material from the deposit copy
+- node_modules
+- venv / venv_old
+- __pycache__
+- build output
+- data created during app use
+- config secrets or sensitive runtime artifacts
+
+10. Final review before upload
+- Open the deposit PDF and verify it is readable
+- Check that the title OBSIDYN appears clearly in the supporting docs
+- Check that addresses and dates match your filing details exactly
+
+Practical bundle for filing:
+- Upload source PDF: OBSIDYN_Source_Code_Deposit_First10_Last10.pdf
+- Use the draft text files here to fill Form XIV and related details manually

@@ -1,0 +1,56 @@
+OBSIDYN copyright source bundle
+Total full-source pages: 203
+Deposit pages generated: 20
+
+Included source files:
+engine\__init__.py
+engine\auth\__init__.py
+engine\auth\authenticator.py
+engine\auth\password_hasher.py
+engine\auth\rhythm_profile.py
+engine\auth\visual_recovery.py
+engine\config\__init__.py
+engine\config\config_manager.py
+engine\core\__init__.py
+engine\core\application.py
+engine\core\session.py
+engine\crypto\__init__.py
+engine\crypto\cipher.py
+engine\crypto\key_derivation.py
+engine\crypto\salt_manager.py
+engine\decoy\__init__.py
+engine\decoy\decoy_manager.py
+engine\identity\__init__.py
+engine\identity\operator_profile_manager.py
+engine\main.py
+engine\monitoring\__init__.py
+engine\monitoring\system_monitor.py
+engine\security\__init__.py
+engine\security\file_hider.py
+engine\security\secure_deleter.py
+engine\steganography\__init__.py
+engine\steganography\image_utils.py
+engine\steganography\init.py
+engine\steganography\lsb_decoder.py
+engine\steganography\lsb_encoder.py
+engine\steganography\steganography.js
+engine\steganography\steganography_engine.py
+engine\utils\__init__.py
+engine\utils\dpapi.py
+engine\utils\file_utils.py
+engine\utils\hash_utils.py
+engine\utils\logger.py
+engine\utils\path_utils.py
+engine\vault\__init__.py
+engine\vault\file_locker.py
+engine\vault\file_unlocker.py
+engine\vault\folder_locker.py
+engine\vault\folder_unlocker.py
+engine\vault\vault_deleter.py
+engine\vault\vault_index.py
+engine\vault\vault_manager.py
+engine\vault\vault_scanner.py
+ui\src\index.html
+ui\src\main.js
+ui\src\renderer.js
+ui\src\styles.css

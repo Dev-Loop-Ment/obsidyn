@@ -1,0 +1,41 @@
+Work description for OBSIDYN
+
+Title:
+OBSIDYN
+
+Type of work:
+Computer Software
+
+Short description:
+OBSIDYN is a desktop software application designed for secure handling of
+sensitive user data. It combines encrypted vault storage, behavioral login
+verification, visual recovery, image-based concealed-data workflows, decoy
+asset handling, host-process monitoring, encrypted operator notes, and secure
+file destruction within one integrated application.
+
+Architecture summary:
+The software is composed of a desktop user interface built with Electron and a
+backend security engine built in Python. The user interface manages interaction,
+file selection, and operational views. The backend performs authentication,
+key derivation, encrypted vault operations, visual recovery processing,
+concealed-data processing, monitoring, and secure deletion.
+
+Main functional modules:
+1. Encrypted vault for file and folder sealing and restoration.
+2. Rhythm-based behavioral verification during login.
+3. Visual recovery workflow using face and hand-signature enrollment.
+4. Steganography module for hidden-data embedding and extraction in images.
+5. Decoy and honeyfile workflow for suspicious-access detection.
+6. System-monitoring workflow for process-activity tracing.
+7. Operator profile and encrypted-note management.
+8. Secure shredding workflow for irreversible file destruction.
+
+Original contribution:
+The originality of OBSIDYN lies in the source-code implementation, application
+structure, module composition, desktop interaction flow, and the coordinated
+integration of its protective and concealment-oriented workflows.
+
+Scope of claim:
+The claim is made over the original software expression contained in the source
+code and interface design of OBSIDYN, and not over public algorithms,
+third-party libraries, or general ideas considered separately from the code.

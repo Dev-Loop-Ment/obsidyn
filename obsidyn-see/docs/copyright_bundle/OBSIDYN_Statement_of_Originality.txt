@@ -1,0 +1,32 @@
+Statement of originality for OBSIDYN
+
+OBSIDYN is an original software work expressed through source code, interface
+layout, workflow design, descriptive text, and module integration authored for
+the purpose of secure data handling on a desktop environment.
+
+The originality claimed in this work lies in the specific implementation and
+arrangement of the following software elements:
+- encrypted vault management for files and folders
+- behavioral login verification through typing-pattern processing
+- visual recovery flow using face and custom hand-signature capture
+- image-based concealed-data embedding, extraction, and analysis workflow
+- decoy asset and alert-management workflow
+- host-process activity tracing and display workflow
+- operator profile and encrypted note-management workflow
+- secure file-destruction workflow
+- Electron-to-Python command orchestration and desktop interface behavior
+
+The claim of originality is limited to the author's own expression in source
+code, software structure, control flow, interface text, visual layout, and
+integration design.
+
+No claim of ownership is made over:
+- third-party libraries or dependency packages
+- Electron, Python, OpenCV, Pillow, NumPy, or other external frameworks
+- public cryptographic primitives or standard algorithms
+- general concepts such as encryption, steganography, behavioral authentication,
+  or secure deletion in the abstract
+
+The work should therefore be understood as an original software implementation
+and integration of multiple defensive and privacy-oriented workflows under the
+title OBSIDYN.

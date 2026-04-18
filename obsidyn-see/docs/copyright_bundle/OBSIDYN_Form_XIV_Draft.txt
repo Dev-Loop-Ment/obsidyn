@@ -1,0 +1,77 @@
+Draft content for Form XIV and software particulars
+
+Title of the work:
+OBSIDYN
+
+Class of the work:
+Computer Software
+
+Nature of the work:
+A desktop software system for protected data storage, behavioral authentication,
+visual recovery, covert data concealment, secure deletion, decoy-based alerting,
+and host activity monitoring.
+
+Language:
+English
+
+Name of author:
+[Fill your full legal name]
+
+Nationality of author:
+[Fill your nationality]
+
+Address of author:
+[Fill your complete postal address]
+
+Whether the author is deceased:
+No
+
+Whether the work is published or unpublished:
+[Fill one only: Unpublished / Published]
+
+If published, year and country of first publication:
+[Fill if applicable]
+
+Name of applicant:
+[Usually same as author if filing personally]
+
+Nationality of applicant:
+[Fill your nationality]
+
+Address of applicant:
+[Fill your complete postal address]
+
+Whether applicant is the author, owner, assignee, or licensee:
+[Usually Author and Owner, if true]
+
+Statement of authorship:
+The applicant claims authorship in the original source code, user-interface
+expression, workflow logic, file and vault management logic, behavioral
+verification flow, visual recovery workflow, concealed-data handling workflow,
+monitoring integration, documentation text, and the overall software structure
+of OBSIDYN.
+
+Statement of limitation:
+No claim is made over third-party libraries, public cryptographic primitives,
+standard algorithms, or external dependency code used by the software.
+
+Year of completion:
+2026
+
+Country of origin:
+India
+
+Brief note for software description:
+OBSIDYN is a desktop software application comprising an Electron-based user
+interface and a Python-based security engine. The software provides encrypted
+vault operations for files and folders, keystroke-pattern verification, visual
+recovery enrollment and verification, hidden-data embedding and extraction
+inside images, decoy asset deployment, host-process activity tracing, encrypted
+operator notes, and secure file destruction workflows.
+
+Deposit copy attached:
+OBSIDYN_Source_Code_Deposit_First10_Last10.pdf
+
+Important:
+- Replace every bracketed field before filing.
+- Keep wording consistent with your publication status and ownership facts.
